@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estética Magnolia, demo</title>
+<meta name="claude:search" content="Página de demostración para una estética de barrio: portada ilustrada con espejo y flores, lista de servicios con precios, horario, ubicación y botón para agendar cita por WhatsApp. Tonos ciruela, rosa palo y dorado.">
+<meta name="description" content="Demo de página web para estética: servicios, precios, horario y citas por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday y cálido: la página de la estética de la colonia
+   IDEA el espejo de tocador con marco dorado y flores, como el de la entrada del salón
+   PICTURE un espejo ovalado grande con silueta de peinado, tijeras y magnolias alrededor
+   COLOUR rosa palo de fondo, ciruela profundo dominante, dorado de acento
+   TYPE DM Serif Display + DM Sans
+   LAYOUT espejo a la izquierda y texto a la derecha en laptop; en celular título, espejo y botón */
+:root{color-scheme:light;--bg:#fbeeee;--ink:#2e1630;--soft:#6e4f6c;--ciru:#4a1f4a;--rosa:#f3cfd2;--oro:#c49a3a;--card:#fff;--wa:#1faa59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:20px}
+p{margin:0 0 12px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band>*{max-width:1140px;margin-left:auto;margin-right:auto}
+.demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#ff9f1c;font-weight:700}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-block:16px}
+.nav>*{margin:0}
+.marca{font-family:"DM Serif Display",serif;font-size:28px;color:var(--ciru);text-decoration:none}
+.nav nav{display:flex;gap:6px 20px;flex-wrap:wrap}
+.nav nav a{color:var(--ciru);text-decoration:none;font-weight:500;padding:8px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--ciru);color:#fff;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:#6a2e6a;transform:translateY(-2px)}
+.btn.wa{background:var(--wa)}.btn.wa:hover{background:#178a48}
+a:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;align-items:center;padding-top:12px}
+.hero>*{margin:0}
+.fig{position:relative;aspect-ratio:1/1;max-height:520px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pill{display:inline-block;background:var(--rosa);color:var(--ciru);font-weight:700;padding:6px 14px;border-radius:999px;font-size:15px;margin-bottom:18px}
+.hero p.lead{font-size:19px;color:var(--soft);margin:18px 0 26px;max-width:46ch}
+.datos{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15px;color:var(--soft)}
+.datos b{display:block;color:var(--ink);font-size:17px}
+.serv{background:var(--ciru);color:#fff}
+.serv h2{color:#fff}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid #ffffff2a}
+.item h3{font-size:22px}
+.item .p{font-weight:700;color:#f2d38a;white-space:nowrap;font-size:19px}
+.item p{grid-column:1/-1;margin:0;color:#e9d6e8;font-size:15px}
+.nota{margin-top:22px;color:#e9d6e8;font-size:15px}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.galeria div{aspect-ratio:3/4;border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700}
+.galeria div::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,#0006)}
+.galeria span{position:relative;z-index:1}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.info article{background:var(--card);border-radius:20px;padding:26px}
+.info h3{font-size:24px;margin-bottom:12px;color:var(--ciru)}
+.horario{width:100%;border-collapse:collapse;font-size:16px}
+.horario td{padding:6px 0;border-bottom:1px solid #f0dfe0}
+.horario td:last-child{text-align:right;white-space:nowrap}
+.cita{background:var(--rosa);text-align:center}
+.cita h2{color:var(--ciru)}
+.cita p{max-width:52ch;margin:0 auto 22px;color:var(--soft)}
+footer{background:#2e1630;color:#e9d6e8;font-size:14px;text-align:center;padding:24px 16px}
+.flota{position:fixed;right:16px;bottom:16px;z-index:9;border-radius:50%;width:60px;height:60px;padding:0;box-shadow:0 8px 20px #0003}
+.flota svg{width:30px;height:30px}
+.petalo{transform-origin:center;animation:mece 6s ease-in-out infinite}
+@keyframes mece{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.petalo{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero,.lista{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{max-height:380px;order:2}.hero .txt{order:1}.nav nav{display:none}}
+@media(max-width:600px){.hero .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20est%C3%A9tica%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
+<header class="band nav">
+  <a class="marca" href="#">Estética Magnolia</a>
+  <nav><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#visitanos">Visítanos</a></nav>
+  <a class="btn wa" href="#cita">Agenda tu cita</a>
+</header>
+<main>
+<section class="band hero">
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3cfd2"/></linearGradient>
+        <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c370"/><stop offset="1" stop-color="#a77d24"/></linearGradient>
+        <g id="flor"><g fill="#fff"><ellipse cx="0" cy="-16" rx="10" ry="18"/><ellipse cx="15" cy="-5" rx="10" ry="18" transform="rotate(72)"/><ellipse cx="9" cy="13" rx="10" ry="18" transform="rotate(144)"/><ellipse cx="-9" cy="13" rx="10" ry="18" transform="rotate(216)"/><ellipse cx="-15" cy="-5" rx="10" ry="18" transform="rotate(288)"/></g><circle r="7" fill="#c49a3a"/></g>
+      </defs>
+      <circle cx="200" cy="205" r="185" fill="#f3cfd2"/>
+      <ellipse cx="200" cy="200" rx="122" ry="160" fill="url(#oro)"/>
+      <ellipse cx="200" cy="200" rx="106" ry="144" fill="url(#vidrio)"/>
+      <path d="M140 300c0-60 25-110 60-110s60 50 60 110z" fill="#4a1f4a"/>
+      <circle cx="200" cy="160" r="40" fill="#4a1f4a"/>
+      <path d="M160 160c0-40 20-58 44-58 30 0 46 24 42 62-10-24-32-36-60-32-12 2-20 12-26 28z" fill="#2e1630"/>
+      <path d="M118 130c20-40 60-30 70-10" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+      <g class="petalo" style="transform-box:fill-box"><use href="#flor" transform="translate(84 92) scale(1.3)"/></g>
+      <g class="petalo" style="transform-box:fill-box;animation-delay:1.5s"><use href="#flor" transform="translate(318 300) scale(1.6)"/></g>
+      <use href="#flor" transform="translate(310 100) scale(.8)"/>
+      <g transform="translate(70 300) rotate(-30)"><circle cx="0" cy="0" r="14" fill="none" stroke="#4a1f4a" stroke-width="7"/><circle cx="34" cy="0" r="14" fill="none" stroke="#4a1f4a" stroke-width="7"/><path d="M8 -10l60 -50M26 -10l-30 -60" stroke="#6e4f6c" stroke-width="7" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <div class="txt">
+    <span class="pill">Ecatepec, Edo. Méx.</span>
+    <h1>Tu mejor versión, a la vuelta de tu casa</h1>
+    <p class="lead">Cortes, color, uñas y peinados para toda la familia. Agenda por WhatsApp y llega sin esperar.</p>
+    <a class="btn wa" href="#cita">Agendar por WhatsApp</a>
+    <div class="datos"><span><b>Mar a Dom</b>10:00 a 20:00</span><span><b>Con cita o sin cita</b>Te atendemos en minutos</span></div>
+  </div>
+</section>
+
+<section class="band serv" id="servicios">
+  <h2>Servicios y precios</h2>
+  <div class="lista">
+    <div class="item"><h3>Corte de dama</h3><span class="p">$180</span><p>Incluye lavado y secado.</p></div>
+    <div class="item"><h3>Corte de caballero o niño</h3><span class="p">$110</span><p>Clásico, degradado o con diseño.</p></div>
+    <div class="item"><h3>Tinte completo</h3><span class="p">desde $450</span><p>El precio cambia según el largo del cabello.</p></div>
+    <div class="item"><h3>Mechas o balayage</h3><span class="p">desde $900</span><p>Te asesoramos para elegir el tono.</p></div>
+    <div class="item"><h3>Uñas acrílicas</h3><span class="p">$350</span><p>Diseño sencillo incluido. Retoque $220.</p></div>
+    <div class="item"><h3>Peinado para evento</h3><span class="p">$280</span><p>XV años, bodas y graduaciones.</p></div>
+    <div class="item"><h3>Keratina</h3><span class="p">desde $950</span><p>Cabello lacio y sin frizz por meses.</p></div>
+    <div class="item"><h3>Cejas y pestañas</h3><span class="p">$150</span><p>Depilación con hilo o cera y tinte.</p></div>
+  </div>
+  <p class="nota">Precios de ejemplo para esta demostración.</p>
+</section>
+
+<section class="band" id="trabajos">
+  <h2>Algunos de nuestros trabajos</h2>
+  <div class="galeria">
+    <div style="background:linear-gradient(160deg,#c98a5a,#6b3a22)"><span>Balayage miel</span></div>
+    <div style="background:linear-gradient(160deg,#e8a0b4,#9a3d62)"><span>Uñas rosa y oro</span></div>
+    <div style="background:linear-gradient(160deg,#5a3d6e,#231430)"><span>Corte bob</span></div>
+    <div style="background:linear-gradient(160deg,#d9b46a,#8a6a24)"><span>Peinado de XV años</span></div>
+  </div>
+  <p class="nota" style="color:var(--soft)">Aquí van las fotos reales del negocio.</p>
+</section>
+
+<section class="band" id="visitanos">
+  <h2>Visítanos</h2>
+  <div class="info">
+    <article><h3>Horario</h3>
+      <table class="horario"><tr><td>Martes a viernes</td><td>10:00 a 20:00</td></tr><tr><td>Sábado</td><td>9:00 a 20:00</td></tr><tr><td>Domingo</td><td>10:00 a 16:00</td></tr><tr><td>Lunes</td><td>Cerrado</td></tr></table></article>
+    <article><h3>Dirección</h3><p>Av. de ejemplo 123, Ecatepec, Edo. Méx.</p><p>A dos cuadras del mercado.</p><a class="btn" href="https://maps.google.com/?q=Ecatepec">Cómo llegar</a></article>
+    <article><h3>Formas de pago</h3><p>Efectivo, tarjeta y transferencia.</p><p>Pregunta por nuestro paquete de novia.</p></article>
+  </div>
+</section>
+
+<section class="band cita" id="cita">
+  <h2>Aparta tu lugar en un mensaje</h2>
+  <p>Escríbenos qué servicio quieres y a qué hora te queda bien. Te confirmamos en minutos.</p>
+  <a class="btn wa" href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20est%C3%A9tica%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Agendar por WhatsApp</a>
+</section>
+</main>
+<footer>Estética Magnolia es un negocio ficticio. Demo hecha por Ehecatepetl Digital.</footer>
+<a class="btn wa flota" href="#cita" aria-label="Agendar por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+</body>
+</html>

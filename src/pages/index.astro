@@ -1,0 +1,314 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { paleta, marca, nombreMarca, contacto, waLink, servicios, paquetes, mantenimiento, pasos, giros, faqs, portafolio, demos } from '../data/site.js';
+
+const titulo = nombreMarca + ' | Páginas web para negocios de Ecatepec';
+const descripcion = 'Páginas web, Google Maps y sistemas para negocios de Ecatepec y alrededores. Precio cerrado, atención en persona y por WhatsApp.';
+const waHola = waLink('Hola, vi su página y me interesa una página para mi negocio.');
+
+const iconos = {
+  pin: '<path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24z"/><circle cx="24" cy="20" r="5"/>',
+  casa: '<path d="M6 22 24 7l18 15v19H6z"/><path d="M19 41V29h10v12"/>',
+  rayo: '<path d="M27 4 9 28h13l-3 16 18-24H24z"/>',
+  caja: '<path d="M6 15 24 6l18 9v19l-18 9-18-9z"/><path d="M6 15l18 9 18-9M24 24v19"/>',
+};
+
+// Fachadas de la ilustración: x, ancho, alto, color de pared, toldo y letrero.
+const casas = [
+  { x: 0, w: 230, h: 250, m: '#ff8fb8', t: '#e5007d', s: 'Estética' },
+  { x: 240, w: 250, h: 300, m: '#ffd76a', t: '#1f3fbf', s: 'Tacos' },
+  { x: 710, w: 240, h: 280, m: '#7fd3c6', t: '#e5007d', s: 'Dental' },
+  { x: 960, w: 240, h: 240, m: '#ffb36b', t: '#1f3fbf', s: 'Ferretería' },
+];
+---
+<!DOCTYPE html>
+<html lang="es-MX" class="no-js" data-paleta={paleta}>
+<head>
+  <meta charset="utf-8" />
+  <script is:inline>document.documentElement.classList.replace("no-js","js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion} />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:locale" content="es_MX" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: nombreMarca,
+    description: descripcion,
+    areaServed: 'Ecatepec de Morelos, Estado de México',
+    address: { '@type': 'PostalAddress', addressLocality: 'Ecatepec de Morelos', addressRegion: 'Edo. Méx.', addressCountry: 'MX' },
+    telephone: '+' + contacto.whatsapp,
+    email: contacto.correo,
+  })} />
+</head>
+<body>
+  <header class="nav band">
+    <a class="logo" href="#inicio" aria-label={nombreMarca + ", inicio"}>
+      <Logo size={75} />
+      <span class="wm">{marca.a} <b>{marca.b}</b></span>
+    </a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Proyectos</a>
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a href="#auditoria">Revisión gratis</a>
+      <a class="btn sm" href={waHola}>WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="band hero-txt">
+        <h1>Tu negocio, a un clic de tus vecinos</h1>
+        <div class="hero-side">
+          <p>Hacemos que los vecinos de Ecatepec encuentren tu negocio en Google, vean lo que vendes y te escriban por WhatsApp. Páginas web, Google Maps y sistemas a la medida, con precio cerrado.</p>
+          <div class="ctas">
+            <a class="btn" href={waHola}>Cotiza por WhatsApp</a>
+            <a class="btn ghost" href="#auditoria">Revisión gratis de tu negocio</a>
+          </div>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cielo1)"/><stop offset="1" stop-color="var(--cielo2)"/></linearGradient>
+            <linearGradient id="pant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+            <pattern id="raya" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#fff" opacity=".9"/></pattern>
+          </defs>
+          <rect width="1200" height="420" fill="url(#cielo)"/>
+          <g fill="#fff" class="estrellas">{[[120,30],[260,90],[380,24],[540,60],[660,18],[790,80],[930,36],[1060,70],[1150,20],[30,110],[470,120],[1010,130]].map(([x,y],i) => <circle cx={x} cy={y} r={i % 3 ? 1.6 : 2.4} style={`--d:${(i % 5) * 0.7}s`} />)}</g>
+          <circle cx="1080" cy="60" r="26" fill="#f2e6c4"/>
+          <g fill="#ffffff" opacity=".12">
+            <rect x="90" y="40" width="120" height="260"/><rect x="420" y="70" width="90" height="230"/><rect x="820" y="30" width="140" height="270"/><rect x="1080" y="90" width="80" height="210"/>
+          </g>
+          <g class="aire" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5">
+            <path class="a1" d="M60 70h140c20 0 26-24 8-26-12-1-14 14-4 14"/>
+            <path class="a2" d="M700 40h180c22 0 28-26 9-28-13-1-15 15-5 15"/>
+            <path class="a3" d="M980 110h120c18 0 23-21 7-23-10-1-12 12-4 12"/>
+          </g>
+          {casas.map((c, i) => (
+            <g class="casa" style={`--d:${i * 0.12}s`}>
+              <rect x={c.x} y={420 - c.h - 60} width={c.w} height={c.h} fill={c.m}/>
+              <rect x={c.x + c.w - 26} y={420 - c.h - 60} width="26" height={c.h} fill="#000" opacity=".1"/>
+              <rect x={c.x - 6} y={420 - c.h - 72} width={c.w + 12} height="14" fill="#fff" opacity=".85"/>
+              <rect x={c.x + 20} y={420 - c.h - 40} width={c.w - 40} height="46" rx="6" fill="#fff"/>
+              <text x={c.x + c.w / 2} y={420 - c.h - 9} text-anchor="middle" class="sign" fill={c.t}>{c.s}</text>
+              <g class="toldo" style={`transform-origin:${c.x + c.w / 2}px ${420 - c.h + 20}px`}><rect x={c.x + 10} y={420 - c.h + 20} width={c.w - 20} height="34" fill={c.t}/>
+              <rect x={c.x + 10} y={420 - c.h + 20} width={c.w - 20} height="34" fill="url(#raya)" opacity=".35"/>
+              <path d={`M${c.x + 10} ${420 - c.h + 54} h${c.w - 20} l-10 14 h-${c.w - 40} z`} fill={c.t} opacity=".75"/></g>
+              <rect x={c.x + 26} y={420 - c.h + 84} width={c.w * 0.42} height={c.h - 144} fill="#f2b33d" opacity=".85"/>
+              <rect x={c.x + 26} y={420 - c.h + 84} width={c.w * 0.42} height="10" fill="#fff" opacity=".25"/>
+              <rect x={c.x + c.w * 0.58} y={420 - c.h + 96} width={c.w * 0.3} height={c.h - 156} fill="#6b3b1f"/>
+              <circle cx={c.x + c.w * 0.62} cy={420 - c.h + 96 + (c.h - 156) / 2} r="4" fill="var(--amar)"/>
+            </g>
+          ))}
+          <rect x="0" y="360" width="1200" height="60" fill="var(--calle)"/>
+          <rect x="0" y="360" width="1200" height="8" fill="#fff" opacity=".6"/>
+          <g fill="#f2b33d" opacity=".55">{[0,1,2,3,4,5,6,7,8,9,10,11].map((i) => <rect x={i * 110 + 20} y="392" width="60" height="6" rx="3"/>)}</g>
+          <g class="phone"><g class="flota">
+            <ellipse cx="600" cy="404" rx="120" ry="12" fill="#000" opacity=".22"/>
+            <rect x="510" y="70" width="180" height="336" rx="28" fill="#141a33"/>
+            <rect x="514" y="74" width="172" height="328" rx="25" fill="#2a3360" opacity=".6"/>
+            <rect x="522" y="90" width="156" height="300" rx="16" fill="url(#pant)"/>
+            <rect x="575" y="80" width="50" height="6" rx="3" fill="#2a3360"/>
+            <rect x="522" y="90" width="156" height="92" rx="16" fill="var(--amar)"/>
+            <rect x="522" y="160" width="156" height="22" fill="var(--amar)"/>
+            <text x="536" y="122" class="ph1">Tacos</text>
+            <text x="536" y="146" class="ph1">Don Chuy</text>
+            <text x="536" y="168" class="ph2">Abierto hoy hasta 11 pm</text>
+            <g fill="#dfe4f5"><rect x="536" y="196" width="60" height="52" rx="8"/><rect x="604" y="196" width="60" height="52" rx="8"/></g>
+            <g fill="#9aa3c4"><rect x="536" y="258" width="128" height="8" rx="4"/><rect x="536" y="274" width="96" height="8" rx="4"/></g>
+            <rect x="536" y="300" width="128" height="34" rx="17" fill="#1faa59"/>
+            <text x="600" y="322" text-anchor="middle" class="ph3">Pedir por WhatsApp</text>
+            <g fill="#ffc93c"><path d="M546 352l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M566 352l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M586 352l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M606 352l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M626 352l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g>
+          </g></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="band giros">
+      <p>Trabajamos con negocios de la zona:</p>
+      <ul>{giros.map((g) => <li>{g}</li>)}</ul>
+    </section>
+
+    <section class="band rv" id="servicios">
+      <h2>Lo que hacemos por tu negocio</h2>
+      <div class="serv">
+        {servicios.map((s) => (
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true" set:html={iconos[s.i]} />
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="band rv port" id="portafolio">
+      <h2>Proyectos recientes</h2>
+      {portafolio.map((p) => (
+        <article class="proj">
+          <a class="browser" href={p.url} target="_blank" rel="noopener" aria-label={'Ver ' + p.n}>
+            <div class="bar"><i></i><i></i><i></i><span>{p.url.replace('https://', '')}</span></div>
+            <div class="mock">
+              <div class="m-nav"><b>{p.n.split(',')[0]}</b><span></span><span></span><span></span></div>
+              <div class="m-hero"><span class="l1"></span><span class="l2"></span><span class="m-btn"></span></div>
+              <div class="m-cards"><span></span><span></span><span></span></div>
+            </div>
+          </a>
+          <div>
+            <p class="tipo">{p.tipo}</p>
+            <h3>{p.n}</h3>
+            <p>{p.d}</p>
+            <ul class="checks">{p.hecho.map((h) => <li>{h}</li>)}</ul>
+            <a class="btn sm" href={p.url} target="_blank" rel="noopener">Ver el sitio</a>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="band rv" id="ejemplos">
+      <h2>Así podría verse tu negocio</h2>
+      <p class="lead">Ejemplos que hicimos para giros de la zona. Ábrelos en tu celular y prueba los botones.</p>
+      <div class="demos">
+        {demos.map((d) => (
+          <a class="demo-card" href={d.url} target="_blank" rel="noopener">
+            <span class="sw" aria-hidden="true">{d.c.map((c) => <i style={`background:${c}`}></i>)}</span>
+            <span class="g">{d.g}</span>
+            <b>{d.n}</b>
+            <span class="dd">{d.d}</span>
+            <span class="ver">Ver ejemplo</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="band rv paq-band" id="paquetes">
+      <h2>Paquetes con precio cerrado</h2>
+      <p class="lead">Sabes cuánto pagas antes de empezar. Precios en pesos mexicanos.</p>
+      <div class="paq">
+        {paquetes.map((p) => (
+          <article class={p.top ? 'top' : ''}>
+            {p.top && <span class="tag">El más pedido</span>}
+            <h3>{p.n}</h3>
+            <p class="precio"><span class="u">{p.u}</span> <b>{p.p}</b></p>
+            <p class="para">{p.para}</p>
+            <ul>{p.inc.map((i) => <li>{i}</li>)}</ul>
+            <a class="btn sm" href={waLink(`Hola, me interesa el paquete ${p.n}.`)}>Lo quiero</a>
+          </article>
+        ))}
+      </div>
+      <div class="extra">
+        <div class="mant">
+          <h3>Mantenimiento mensual</h3>
+          {mantenimiento.map((m) => (
+            <div class="row"><b>{m.n}</b><span class="mp">{m.p}<small>/mes</small></span><p>{m.inc}</p></div>
+          ))}
+        </div>
+        <div class="medida">
+          <h3>¿Necesitas algo más grande?</h3>
+          <p>Tiendas en línea, agenda de citas, inventario o sistemas internos. Los cotizamos según tu negocio, desde $15,000.</p>
+          <a class="btn sm" href={waLink('Hola, quiero cotizar un sistema o tienda a la medida.')}>Cotizar proyecto</a>
+        </div>
+      </div>
+      <p class="promo"><b>Precio de lanzamiento:</b> 30% de descuento para nuestros primeros 3 clientes a cambio de una reseña y permiso para mostrar su página.</p>
+    </section>
+
+    <section class="band rv" id="como">
+      <h2>Cómo trabajamos</h2>
+      <ol class="pasos">
+        {pasos.map((p, i) => (
+          <li><span class="num">{i + 1}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="band rv audit" id="auditoria">
+      <div>
+        <h2>Revisamos tu negocio en internet, gratis</h2>
+        <p>Buscamos tu negocio en Google y en tu página, y te mandamos por WhatsApp qué está bien y qué conviene mejorar. Sin costo y sin compromiso.</p>
+        <ul class="checks">
+          <li>¿Apareces en Google Maps?</li>
+          <li>¿Tu horario y teléfono están bien?</li>
+          <li>¿Tu página carga rápido en el celular?</li>
+        </ul>
+      </div>
+      <form id="f" class="card">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" required autocomplete="name" />
+        <label for="f-negocio">Nombre de tu negocio</label>
+        <input id="f-negocio" name="negocio" required />
+        <label for="f-giro">Giro</label>
+        <input id="f-giro" name="giro" placeholder="Por ejemplo: estética, taquería" />
+        <label for="f-web">Página o Facebook, si tienes</label>
+        <input id="f-web" name="web" inputmode="url" />
+        <button class="btn" type="submit">Enviar por WhatsApp</button>
+        <p class="small">Se abre WhatsApp con tus datos listos para enviar.</p>
+      </form>
+    </section>
+
+    <section class="band rv" id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </section>
+
+    <section class="band cierre">
+      <h2>Tu negocio ya es bueno. Hagamos que se vea en internet.</h2>
+      <a class="btn" href={waHola}>Escríbenos por WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="band foot">
+    <div>
+      <a class="logo" href="#inicio"><Logo size={56} /><span class="wm">{marca.a} <b>{marca.b}</b></span></a>
+      {marca.nota && <p>{marca.nota}</p>}
+    </div>
+    <div>
+      <p>{contacto.zona}</p>
+      <p>{contacto.horario}</p>
+    </div>
+    <div>
+      <p>WhatsApp: <a href={waHola}>{contacto.whatsappTexto}</a></p>
+      <p>Correo: {contacto.correo}</p>
+    </div>
+    <p class="copy">© {new Date().getFullYear()} {nombreMarca}</p>
+  </footer>
+
+  <script is:inline>
+    {
+      const els = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => {
+          for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { threshold: 0.12 });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('in'));
+    }
+  </script>
+  <script define:vars={{ wa: contacto.whatsapp }}>
+    {
+      const f = document.getElementById('f');
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = new FormData(f);
+        const msg = `Hola, quiero la revisión gratis.\nNombre: ${d.get('nombre')}\nNegocio: ${d.get('negocio')}\nGiro: ${d.get('giro') || '-'}\nPágina o Facebook: ${d.get('web') || 'No tengo'}`;
+        const url = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+    }
+  </script>
+</body>
+</html>

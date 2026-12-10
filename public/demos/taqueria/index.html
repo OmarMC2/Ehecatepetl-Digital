@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taquería La Lumbre, demo</title>
+<meta name="claude:search" content="Página de demostración para una taquería: portada tipo cartel con trompo ilustrado, menú con precios donde se arma el pedido tocando cada platillo, total en vivo y botón para mandar el pedido por WhatsApp. Rojo chile, amarillo maíz y verde cilantro.">
+<meta name="description" content="Demo de página web para taquería: menú, precios y pedidos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: cartel de taquería de barrio, ruidoso y con hambre
+   IDEA la lona rotulada del puesto, con el menú pintado a mano
+   PICTURE un trompo de pastor girando con piña y fuego, a un lado del título
+   COLOUR rojo chile #c8102e dominante, amarillo maíz #ffd23f de apoyo, verde cilantro #2a9d4b de acento
+   TYPE Bowlby One (rotulación) + Work Sans
+   LAYOUT cartel a todo lo ancho arriba; el menú es la herramienta: platillos a la izquierda, pedido fijo a la derecha; en celular el pedido va en barra fija abajo */
+:root{color-scheme:light;--bg:#fff8e8;--ink:#2a0d0d;--soft:#6b4a3a;--rojo:#c8102e;--maiz:#ffd23f;--cil:#2a9d4b;--line:#f0dcb4;--wa:#1faa59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,7vw,80px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+p{margin:0 0 12px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.band>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#ff9f1c;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;background:var(--maiz);color:var(--ink);font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cartel{background:var(--rojo);color:#fff;position:relative;overflow:hidden}
+.cartel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff0d 0 40px,transparent 40px 80px)}
+.cartel .in{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.cartel .sub{font-size:19px;max-width:42ch;margin:16px 0 24px;color:#ffe9e9}
+.cartel h1 span{color:var(--maiz)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{background:#00000026;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.fig{position:relative;height:clamp(260px,32vw,380px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.trompo{animation:gira 3s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gira{0%{transform:scaleX(1)}50%{transform:scaleX(.92)}100%{transform:scaleX(1)}}
+.llama{animation:llama .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes llama{to{transform:scaleY(1.18)}}
+@media(prefers-reduced-motion:reduce){.trompo,.llama{animation:none}html{scroll-behavior:auto}}
+.menu-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.cat{margin-bottom:26px}
+.cat h3{font-size:24px;color:var(--rojo);margin-bottom:10px}
+.plato{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 14px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.plato b{font-weight:800;font-size:18px}
+.plato small{display:block;color:var(--soft);font-size:14px}
+.precio{font-weight:800;white-space:nowrap;font-size:18px}
+.ctrl{display:flex;align-items:center;gap:6px}
+.ctrl button{width:44px;height:44px;border-radius:12px;border:0;background:var(--maiz);font:800 22px "Work Sans",sans-serif;cursor:pointer;color:var(--ink)}
+.ctrl button.menos{background:#f3e6c6}
+.ctrl output{min-width:24px;text-align:center;font-weight:800}
+.pedido{position:sticky;top:16px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 var(--rojo)}
+.pedido h3{font-size:26px;margin-bottom:10px}
+.pedido ul{list-style:none;padding:0;margin:0 0 12px;max-height:240px;overflow:auto}
+.pedido li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pedido li span:last-child{white-space:nowrap;font-weight:600}
+.vacio{color:var(--soft);font-size:15px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:22px;margin:10px 0 14px}
+.pedido label{display:block;font-weight:600;font-size:15px;margin:10px 0 6px}
+.pedido select,.pedido input{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.pedido .btn{width:100%;margin-top:14px}
+.pedido .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.reset{background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;margin-top:10px;min-height:44px}
+.nota{color:var(--soft);font-size:14px}
+.info{background:var(--cil);color:#fff}
+.info .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.info h3{font-size:24px;margin-bottom:8px;color:var(--maiz)}
+.info p{color:#e6f6ea}
+footer{background:var(--ink);color:#f0dcb4;text-align:center;font-size:14px;padding:22px 16px}
+.barra{display:none}
+@media(max-width:860px){
+  .cartel .in,.menu-wrap,.info .in{grid-template-columns:minmax(0,1fr)}
+  .pedido{position:static}
+  .barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#fff;padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}
+  .barra b{font-size:18px}
+  body{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20taquer%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
+<header class="band cartel">
+  <div class="in">
+    <div>
+      <h1>Tacos al pastor <span>de a deveras</span></h1>
+      <p class="sub">Taquería La Lumbre. Trompo, tortillas hechas a mano y salsas de la casa. Arma tu pedido aquí y mándalo por WhatsApp.</p>
+      <a class="btn" href="#menu">Ver el menú</a>
+      <div class="chips"><span>Abierto hoy de 6 pm a 1 am</span><span>Servicio a domicilio</span></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="200" cy="360" rx="120" ry="12" fill="#000" opacity=".2"/>
+        <rect x="194" y="20" width="12" height="340" rx="6" fill="#d9d9d9"/>
+        <g class="trompo">
+          <path d="M120 90h160l-20 230H140z" fill="#a8341a"/>
+          <path d="M120 90h160l-4 40H124z" fill="#d4572a"/>
+          <path d="M140 150h120M135 200h130M140 250h120M145 295h110" stroke="#7a2410" stroke-width="6" stroke-linecap="round"/>
+          <path d="M240 100l30 0-6 210h-20z" fill="#000" opacity=".15"/>
+        </g>
+        <g transform="translate(200 52)"><path d="M-34 0h68l-10 30h-48z" fill="#ffd23f"/><path d="M0-40l8 34h-16zM-16-32l12 28h-12zM16-32l0 28h-12z" fill="#2a9d4b"/></g>
+        <g transform="translate(320 330)"><path class="llama" d="M0 0c-22 0-30-26-14-46 2 12 8 16 14 10-4-20 10-34 18-42 0 20 18 30 14 56-4 14-14 22-32 22z" fill="#ffd23f"/><path class="llama" style="animation-delay:.3s" d="M4 0c-10 0-14-12-6-22 2 6 4 8 8 4 0-8 4-14 8-18 0 10 8 14 6 26-2 6-8 10-16 10z" fill="#fff4c2"/></g>
+        <g transform="translate(70 300)"><path d="M-40 30c0-34 18-54 40-54s40 20 40 54z" fill="#ffd23f"/><path d="M-30 26c6-18 18-30 30-30s24 12 30 30" fill="none" stroke="#c8102e" stroke-width="8"/><circle cx="-10" cy="10" r="5" fill="#2a9d4b"/><circle cx="10" cy="6" r="5" fill="#fff"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="menu">
+  <h2>Menú</h2>
+  <div class="menu-wrap">
+    <div id="platos"></div>
+    <aside class="pedido" aria-live="polite">
+      <h3>Tu pedido</h3>
+      <ul id="lista"></ul>
+      <p class="vacio" id="vacio">Toca + en los platillos para agregarlos.</p>
+      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <label for="entrega">Entrega</label>
+      <select id="entrega"><option>Paso a recoger</option><option>A domicilio (+$25)</option></select>
+      <label for="nota">Notas</label>
+      <input id="nota" placeholder="Por ejemplo: sin cebolla">
+      <button class="btn wa" id="enviar" disabled>Mandar pedido por WhatsApp</button>
+      <button class="reset" id="reset" type="button">Vaciar pedido</button>
+    </aside>
+  </div>
+  <p class="nota">Menú y precios de ejemplo para esta demostración.</p>
+</section>
+
+<section class="band info">
+  <div class="in">
+    <div><h3>Horario</h3><p>Martes a domingo, de 6 pm a 1 am.</p><p>Lunes descansamos.</p></div>
+    <div><h3>Dónde estamos</h3><p>Esquina de ejemplo, Ecatepec, Edo. Méx.</p><a class="btn" href="https://maps.google.com/?q=Ecatepec">Cómo llegar</a></div>
+    <div><h3>A domicilio</h3><p>Llevamos hasta tu casa en colonias cercanas. Envío de $25.</p></div>
+  </div>
+</section>
+</main>
+<footer>Taquería La Lumbre es un negocio ficticio. Demo hecha por Ehecatepetl Digital.</footer>
+<div class="barra" aria-hidden="true"><span><b id="b-total">$0</b> · <span id="b-n">0</span> platillos</span><a class="btn wa" href="#lista">Ver pedido</a></div>
+
+<script>
+{
+  const menu = [
+    { c: 'Tacos', items: [
+      { id: 'pastor', n: 'Taco al pastor', d: 'Con piña, cebolla y cilantro', p: 18 },
+      { id: 'suadero', n: 'Taco de suadero', d: 'Suavecito, bien dorado', p: 18 },
+      { id: 'bistec', n: 'Taco de bistec', d: 'Con cebolla asada', p: 20 },
+      { id: 'campe', n: 'Taco campechano', d: 'Bistec y longaniza', p: 22 },
+    ]},
+    { c: 'De la casa', items: [
+      { id: 'gringa', n: 'Gringa de pastor', d: 'Tortilla de harina con queso', p: 55 },
+      { id: 'volcan', n: 'Volcán', d: 'Tostada con queso gratinado', p: 35 },
+      { id: 'alambre', n: 'Alambre', d: 'Bistec, pimiento, tocino y queso', p: 120 },
+      { id: 'quesadilla', n: 'Quesadilla', d: 'Con el guisado que quieras', p: 40 },
+    ]},
+    { c: 'Bebidas', items: [
+      { id: 'horchata', n: 'Agua de horchata', d: 'Litro', p: 35 },
+      { id: 'jamaica', n: 'Agua de jamaica', d: 'Litro', p: 35 },
+      { id: 'refresco', n: 'Refresco', d: '600 ml', p: 25 },
+    ]},
+  ];
+  const all = menu.flatMap((m) => m.items);
+  const cant = { pastor: 4, horchata: 1 };
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => '$' + n.toLocaleString('es-MX');
+
+  $('platos').innerHTML = menu.map((m) => `<div class="cat"><h3>${m.c}</h3>${m.items.map((i) => `
+    <div class="plato"><div><b>${i.n}</b><small>${i.d}</small></div><span class="precio">${money(i.p)}</span>
+    <div class="ctrl"><button class="menos" data-id="${i.id}" data-d="-1" aria-label="Quitar ${i.n}">−</button><output id="q-${i.id}">0</output><button data-id="${i.id}" data-d="1" aria-label="Agregar ${i.n}">+</button></div></div>`).join('')}</div>`).join('');
+
+  const render = () => {
+    const sel = all.filter((i) => cant[i.id] > 0);
+    const envio = $('entrega').selectedIndex === 1 ? 25 : 0;
+    const sub = sel.reduce((s, i) => s + i.p * cant[i.id], 0);
+    const tot = sub ? sub + envio : 0;
+    all.forEach((i) => { $('q-' + i.id).textContent = cant[i.id] || 0; });
+    $('lista').innerHTML = sel.map((i) => `<li><span>${cant[i.id]} × ${i.n}</span><span>${money(i.p * cant[i.id])}</span></li>`).join('') + (sub && envio ? `<li><span>Envío</span><span>${money(envio)}</span></li>` : '');
+    $('vacio').hidden = sel.length > 0;
+    $('total').textContent = money(tot);
+    $('b-total').textContent = money(tot);
+    $('b-n').textContent = sel.reduce((s, i) => s + cant[i.id], 0);
+    $('enviar').disabled = !sel.length;
+    return { sel, tot };
+  };
+
+  $('platos').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    const id = b.dataset.id;
+    cant[id] = Math.max(0, (cant[id] || 0) + Number(b.dataset.d));
+    render();
+  });
+  $('entrega').addEventListener('change', render);
+  $('reset').addEventListener('click', () => { for (const k in cant) delete cant[k]; render(); });
+  $('enviar').addEventListener('click', () => {
+    const { sel, tot } = render();
+    const lines = sel.map((i) => `${cant[i.id]} × ${i.n}`).join('\n');
+    const nota = $('nota').value.trim();
+    const msg = `Hola, vi la demo de taquería y quiero una página así.\n(Ejemplo de pedido)\n${lines}\nEntrega: ${$('entrega').value}${nota ? '\nNotas: ' + nota : ''}\nTotal: ${money(tot)}`;
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/525532627476?text=' + encodeURIComponent(msg);
+    a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  render();
+}
+</script>
+</body>
+</html>

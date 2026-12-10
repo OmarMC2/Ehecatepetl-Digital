@@ -1,0 +1,63 @@
+---
+// Emblema de Ehecatepetl Digital: el glifo del cerro (tepetl) coronado por la
+// espiral del viento (Ehécatl), dentro de un medallón de talavera con festón,
+// encaje, florecitas y volutas.
+const { size = 44, class: cls = '' } = Astro.props;
+const n = (k, off = 0) => Array.from({ length: k }, (_, i) => (i * 360) / k + off);
+const petalos = n(18);
+const rombos = n(18, 10);
+const encaje = n(30);
+const flores = [60, 300];
+---
+<svg class={`emblema ${cls}`} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+  <g class="feston">
+    {rombos.map((a) => <path d="M50 .8l2 3.4-2 3.4-2-3.4z" fill="var(--rosa)" transform={`rotate(${a} 50 50)`} />)}
+    {petalos.map((a) => (
+      <g transform={`rotate(${a} 50 50)`}>
+        <path d="M50 2c5 0 8 4 8 8s-3 6-8 6-8-2-8-6 3-8 8-8z" fill="var(--amar)" />
+        <path d="M50 4.5c2.6 0 4 2.2 4 4.4" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".8" />
+        <circle cx="50" cy="9" r="2" fill="var(--rosa)" />
+        <circle cx="50" cy="9" r=".8" fill="#fff" />
+      </g>
+    ))}
+  </g>
+  <circle cx="50" cy="50" r="38" fill="var(--azul)" />
+  <circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="1.6" />
+  <circle cx="50" cy="50" r="35.6" fill="none" stroke="var(--amar)" stroke-width=".7" />
+  <!-- encaje de arquitos -->
+  <g fill="none" stroke="#fff" stroke-width=".9" opacity=".9">
+    {encaje.map((a) => <path d="M46.3 15.6a3.7 3.7 0 0 0 7.4 0" transform={`rotate(${a} 50 50)`} />)}
+  </g>
+  <!-- florecitas de talavera -->
+  {flores.map((a) => (
+    <g transform={`rotate(${a} 50 50)`}>
+      <g transform="translate(50 22)">
+        <path d="M0-3.2C1.4-3.2 1.4-1 0 0-1.4-1-1.4-3.2 0-3.2zM0 3.2C1.4 3.2 1.4 1 0 0-1.4 1-1.4 3.2 0 3.2zM-3.2 0C-3.2-1.4-1-1.4 0 0-1 1.4-3.2 1.4-3.2 0zM3.2 0C3.2-1.4 1-1.4 0 0 1 1.4 3.2 1.4 3.2 0z" fill="var(--amar)" />
+        <circle r="1" fill="var(--rosa)" />
+      </g>
+    </g>
+  ))}
+  <!-- cerro -->
+  <path d="M29 70C29 51 38 38 50 38s21 13 21 32z" fill="var(--rosa)" />
+  <path d="M34 70c0-13 6.5-23.5 16-25.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".5" />
+  <!-- greca escalonada -->
+  <path d="M32.5 61h5v-3h5v3h5v-3h5v3h5v-3h5v3h5" fill="none" stroke="var(--amar)" stroke-width="1.6" stroke-linejoin="round" />
+  <g fill="#fff"><circle cx="44" cy="52" r="1.9" /><circle cx="56" cy="52" r="1.9" /><circle cx="50" cy="66" r="1.9" /></g>
+  <!-- enredaderas que suben por los lados -->
+  <path d="M27 69c-4-6-3-13 2-17 3-2 6 0 5 3s-4 2-4 0" fill="none" stroke="var(--amar)" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M73 69c4-6 3-13-2-17-3-2-6 0-5 3s4 2 4 0" fill="none" stroke="var(--amar)" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M27.5 60c-3 0-4.5-2-4-4 2 0 4 1.5 4 4zM72.5 60c3 0 4.5-2 4-4-2 0-4 1.5-4 4z" fill="var(--rosa)" />
+  <!-- base del glifo con volutas -->
+  <path d="M24 70h52" stroke="var(--amar)" stroke-width="6" stroke-linecap="round" />
+  <path d="M30 70h40" stroke="#fff" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linecap="round" />
+  <path d="M24 70c-6 0-7-8-2-8 3 0 3 4 1 4" fill="none" stroke="var(--amar)" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M76 70c6 0 7-8 2-8-3 0-3 4-1 4" fill="none" stroke="var(--amar)" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M42 73.5c2 3 14 3 16 0" fill="none" stroke="var(--amar)" stroke-width="1.6" stroke-linecap="round" />
+  <circle cx="50" cy="77.5" r="1.6" fill="var(--rosa)" />
+  <!-- viento -->
+  <g class="viento">
+    <path d="M50 38c0-8 9-12 14-7 4 4 1 10-4 9-3-1-3-5 0-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+    <path d="M50 38c0-6-6-9-10-6-3 3-1 7 3 6" fill="none" stroke="var(--amar)" stroke-width="2.4" stroke-linecap="round" />
+    <g fill="#fff"><circle cx="68.5" cy="30" r="1.3" /><circle cx="71.5" cy="27" r=".9" /><circle cx="35.5" cy="29" r="1" /></g>
+  </g>
+</svg>

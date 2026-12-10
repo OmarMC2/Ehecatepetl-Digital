@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colegio Ameyalli, demo</title>
+<meta name="claude:search" content="Página de demostración para una escuela particular con kínder, primaria, secundaria y preparatoria: portada ilustrada con edificio escolar, pestañas por nivel con horario, cuotas y requisitos, fechas de inscripción y formulario para agendar un recorrido por WhatsApp. Azul cielo, amarillo sol y rojo.">
+<meta name="description" content="Demo de página web para escuela: niveles, cuotas, requisitos e inscripciones por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday y confiable: escuela de la colonia que habla con papás y mamás
+   IDEA el tríptico de inscripciones que se reparte a la salida, con un niveles por color
+   PICTURE el edificio escolar con su bandera, árbol y niños de mochila caminando a la entrada
+   COLOUR azul cielo #2f80ed dominante, amarillo sol #ffc83d de apoyo, rojo #e63946 acento
+   TYPE Baloo 2 + Nunito
+   LAYOUT título y escuela lado a lado; niveles como pestañas con su ficha completa; en celular se apilan */
+:root{color-scheme:light;--bg:#fff;--ink:#14213d;--soft:#4f5d75;--cielo:#2f80ed;--sol:#ffc83d;--rojo:#e63946;--line:#e2e8f0;--claro:#eef5ff;--wa:#1faa59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,60px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+h3{font-size:24px}
+p{margin:0 0 12px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.band>*{max-width:1160px;margin-left:auto;margin-right:auto}
+.demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#ff9f1c;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;background:var(--rojo);color:#fff;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:var(--wa)}
+.btn.sec{background:#fff;color:var(--cielo);box-shadow:inset 0 0 0 2px var(--cielo)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding-block:14px}
+.nav>*{margin:0}
+.marca{display:flex;align-items:center;gap:10px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px;color:var(--cielo);text-decoration:none}
+.marca svg{width:40px;height:40px}
+.nav nav{display:flex;gap:6px 20px;flex-wrap:wrap}
+.nav nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:8px 0}
+.hero{background:var(--claro)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center}
+.aviso{display:inline-block;background:var(--sol);color:var(--ink);font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px;margin-bottom:16px}
+.hero p.sub{font-size:19px;color:var(--soft);margin:16px 0 22px;max-width:46ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.fig{position:relative;height:clamp(260px,30vw,380px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.bandera{animation:ondea 2s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+@keyframes ondea{50%{transform:skewY(-6deg) scaleX(.94)}}
+.nino{animation:camina 1s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes camina{to{transform:translateY(-4px)}}
+.sol{animation:gira 30s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.bandera,.nino,.sol{animation:none}html{scroll-behavior:auto}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--claro);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;border-bottom:5px solid var(--c)}
+.tabs button[aria-selected=true]{background:var(--c);color:#fff}
+.ficha{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;border:2px solid var(--line);border-radius:22px;padding:26px;border-top:8px solid var(--c)}
+.ficha h3{font-size:32px;margin-bottom:6px}
+.ficha .edad{color:var(--soft);font-weight:600;margin-bottom:14px}
+.ficha ul{margin:0 0 12px;padding-left:20px}
+.ficha li{margin-bottom:6px}
+.cuotas{background:var(--claro);border-radius:16px;padding:20px}
+.cuotas table{width:100%;border-collapse:collapse}
+.cuotas td{padding:8px 0;border-bottom:1px solid var(--line)}
+.cuotas td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.cuotas h4{margin:0 0 8px;font:800 18px "Baloo 2",sans-serif}
+.nota{color:var(--soft);font-size:14px;margin-top:14px}
+.fechas{background:var(--cielo);color:#fff}
+.lineat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lineat li{background:#ffffff1f;border-radius:16px;padding:18px}
+.lineat b{display:block;font-family:"Baloo 2",sans-serif;font-size:26px;color:var(--sol);line-height:1.1;margin-bottom:6px}
+.req .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;align-items:start}
+.req ul{padding-left:20px;margin:0}
+.req li{margin-bottom:8px}
+.form{background:var(--claro);border-radius:20px;padding:24px}
+.form h3{margin-bottom:6px}
+.form label{display:block;font-weight:700;font-size:15px;margin:10px 0 6px}
+.form input,.form select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.form .btn{width:100%;margin-top:16px}
+footer{background:var(--ink);color:#c8d1e0;text-align:center;font-size:14px;padding:22px 16px}
+@media(max-width:900px){.hero .in,.ficha,.req .grid{grid-template-columns:minmax(0,1fr)}.lineat{grid-template-columns:repeat(2,minmax(0,1fr))}.nav nav{display:none}}
+@media(max-width:520px){.lineat{grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20escuela%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
+<header class="band nav">
+  <a class="marca" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2f80ed"/><path d="M8 18l12-7 12 7-12 7z" fill="#ffc83d"/><path d="M13 21v6c4 3 10 3 14 0v-6l-7 4z" fill="#fff"/></svg>Colegio Ameyalli</a>
+  <nav><a href="#niveles">Niveles</a><a href="#fechas">Inscripciones</a><a href="#recorrido">Visítanos</a></nav>
+  <a class="btn" href="#recorrido">Agendar recorrido</a>
+</header>
+<main>
+<section class="band hero">
+  <div class="in">
+    <div>
+      <span class="aviso">Inscripciones abiertas ciclo 2027-2028</span>
+      <h1>Del kínder a la prepa, en un solo lugar cerca de tu casa</h1>
+      <p class="sub">Grupos pequeños, maestros que conocen a cada alumno e inglés desde kínder. Ven a conocernos con tu familia.</p>
+      <div class="ctas"><a class="btn" href="#recorrido">Agendar recorrido</a><a class="btn sec" href="#niveles">Ver niveles y cuotas</a></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 460 360" preserveAspectRatio="xMidYMax meet">
+        <g class="sol"><circle cx="390" cy="60" r="30" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="5" stroke-linecap="round"><path d="M390 14v-10M390 106v10M344 60h-10M436 60h10M357 27l-7-7M423 93l7 7M357 93l-7 7M423 27l7-7"/></g></g>
+        <rect x="0" y="300" width="460" height="60" fill="#8ccf6f"/>
+        <rect x="90" y="140" width="280" height="160" fill="#fff" stroke="#14213d" stroke-width="4"/>
+        <path d="M80 144l150-70 150 70z" fill="#e63946" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="230" cy="112" r="16" fill="#fff" stroke="#14213d" stroke-width="3"/><path d="M230 104v8l6 4" stroke="#14213d" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g fill="#2f80ed" stroke="#14213d" stroke-width="3"><rect x="110" y="170" width="40" height="36"/><rect x="170" y="170" width="40" height="36"/><rect x="250" y="170" width="40" height="36"/><rect x="310" y="170" width="40" height="36"/><rect x="110" y="230" width="40" height="36"/><rect x="310" y="230" width="40" height="36"/></g>
+        <rect x="200" y="230" width="60" height="70" fill="#ffc83d" stroke="#14213d" stroke-width="3"/>
+        <rect x="40" y="70" width="5" height="230" fill="#14213d"/>
+        <g class="bandera"><path d="M45 74h60v40H45z" fill="#2f80ed"/><path d="M65 74h20v40H65z" fill="#fff"/></g>
+        <circle cx="420" cy="230" r="34" fill="#4caf50"/><circle cx="400" cy="250" r="26" fill="#43a047"/><rect x="414" y="250" width="10" height="50" fill="#8d6e63"/>
+        <g class="nino"><circle cx="140" cy="306" r="10" fill="#f1c27d"/><rect x="130" y="316" width="20" height="26" rx="6" fill="#e63946"/><rect x="146" y="318" width="10" height="18" rx="3" fill="#ffc83d"/><path d="M134 342v12M146 342v12" stroke="#14213d" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="nino" style="animation-delay:.5s"><circle cx="300" cy="300" r="12" fill="#c68642"/><rect x="288" y="312" width="24" height="30" rx="7" fill="#2f80ed"/><rect x="306" y="314" width="11" height="20" rx="3" fill="#e63946"/><path d="M294 342v12M306 342v12" stroke="#14213d" stroke-width="5" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="niveles">
+  <h2>Niveles</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="ficha"></div>
+  <p class="nota">Cuotas, horarios y fechas de ejemplo para esta demostración.</p>
+</section>
+
+<section class="band fechas" id="fechas">
+  <h2>Fechas de inscripción</h2>
+  <ol class="lineat">
+    <li><b>Enero</b>Preinscripciones y recorridos para familias nuevas.</li>
+    <li><b>Febrero</b>Examen de diagnóstico para primaria, secundaria y prepa.</li>
+    <li><b>Marzo</b>Entrega de documentos y pago de inscripción.</li>
+    <li><b>Agosto</b>Junta de bienvenida e inicio de clases.</li>
+  </ol>
+</section>
+
+<section class="band req" id="recorrido">
+  <div class="grid">
+    <div>
+      <h2>Requisitos de inscripción</h2>
+      <ul>
+        <li>Acta de nacimiento y CURP del alumno</li>
+        <li>Boleta del último grado cursado</li>
+        <li>Certificado del nivel anterior (secundaria y prepa)</li>
+        <li>Cartilla de vacunación (kínder y primaria)</li>
+        <li>Identificación de la mamá, el papá o tutor</li>
+        <li>4 fotografías tamaño infantil</li>
+      </ul>
+      <p style="margin-top:16px;color:var(--soft)">Dirección: Calle de ejemplo 12, Ecatepec, Edo. Méx. Atención en oficina de lunes a viernes de 8:00 a 15:00.</p>
+    </div>
+    <form class="form" id="f">
+      <h3>Agenda un recorrido</h3>
+      <label for="r-n">Nombre de la mamá, papá o tutor</label><input id="r-n" required autocomplete="name">
+      <label for="r-nivel">Nivel de interés</label><select id="r-nivel"><option>Kínder</option><option>Primaria</option><option>Secundaria</option><option>Preparatoria</option></select>
+      <label for="r-g">Grado</label><input id="r-g" placeholder="Por ejemplo: 3.º de primaria">
+      <label for="r-d">Día que te queda mejor</label><select id="r-d"><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select>
+      <button class="btn wa" type="submit">Agendar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Colegio Ameyalli es una escuela ficticia. Demo hecha por Ehecatepetl Digital.</footer>
+<script>
+{
+  const niveles = [
+    { n: 'Kínder', c: '#ffc83d', edad: 'De 3 a 5 años', h: '8:30 a 13:00', pts: ['Inglés y música desde el primer grado', 'Grupos de máximo 18 niños', 'Patio de juegos seguro'], ins: 2800, col: 2100 },
+    { n: 'Primaria', c: '#2f80ed', edad: '1.º a 6.º grado', h: '7:45 a 13:30', pts: ['Inglés diario y computación', 'Taller de lectura y matemáticas', 'Educación física dos veces por semana'], ins: 3200, col: 2400 },
+    { n: 'Secundaria', c: '#e63946', edad: '1.º a 3.º grado', h: '7:00 a 14:10', pts: ['Laboratorio de ciencias', 'Orientación vocacional', 'Clubes de robótica y deporte'], ins: 3600, col: 2700 },
+    { n: 'Preparatoria', c: '#14213d', edad: 'Bachillerato general, 3 años', h: '7:00 a 14:30', pts: ['Incorporada a la SEP', 'Preparación para examen de universidad', 'Servicio social y prácticas'], ins: 3900, col: 2950 },
+  ];
+  let sel = 1;
+  const $ = (id) => document.getElementById(id);
+  const m = (x) => '$' + x.toLocaleString('es-MX');
+  const render = () => {
+    $('tabs').innerHTML = niveles.map((l, i) => `<button type="button" role="tab" aria-selected="${i === sel}" data-i="${i}" style="--c:${l.c}">${l.n}</button>`).join('');
+    const l = niveles[sel];
+    $('ficha').innerHTML = `<div class="ficha" style="--c:${l.c}"><div><h3>${l.n}</h3><p class="edad">${l.edad} · Horario ${l.h}</p><ul>${l.pts.map((p) => `<li>${p}</li>`).join('')}</ul><a class="btn" href="#recorrido">Quiero conocer ${l.n.toLowerCase()}</a></div>
+      <div class="cuotas"><h4>Cuotas</h4><table><tr><td>Inscripción anual</td><td>${m(l.ins)}</td></tr><tr><td>Colegiatura mensual</td><td>${m(l.col)}</td></tr><tr><td>Descuento por hermanos</td><td>10%</td></tr></table></div></div>`;
+  };
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { sel = Number(b.dataset.i); render(); $('r-nivel').selectedIndex = sel; } });
+  render();
+  $('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (id) => $(id).value;
+    const msg = `Hola, vi la demo de escuela y quiero una página así.\n(Ejemplo) Recorrido para: ${v('r-n')}\nNivel: ${v('r-nivel')} ${v('r-g')}\nDía: ${v('r-d')}`;
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/525532627476?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+}
+</script>
+</body>
+</html>
