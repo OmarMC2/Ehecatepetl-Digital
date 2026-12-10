@@ -57,7 +57,7 @@ const casas = [
     <nav>
       <a href="#servicios">Servicios</a>
       <a href="#portafolio">Proyectos</a>
-      <a href="#ejemplos">Ejemplos</a>
+      <a href="#ejemplos">Ideas</a>
       <a href="#paquetes">Paquetes</a>
       <a href="#como">Cómo trabajamos</a>
       <a href="#auditoria">Revisión gratis</a>
@@ -177,11 +177,11 @@ const casas = [
     </section>
 
     <section class="band rv" id="ejemplos">
-      <h2>Así podría verse tu negocio</h2>
-      <p class="lead">Ejemplos que hicimos para giros de la zona. Ábrelos en tu celular y prueba los botones.</p>
+      <h2>Ideas para tu negocio</h2>
+      <p class="lead">Así podría verse la página de distintos giros. Son ejemplos con negocios ficticios: ábrelos en tu celular y prueba los botones.</p>
       <div class="demos">
         {demos.map((d) => (
-          <a class="demo-card" href={d.url} target="_blank" rel="noopener">
+          <a class="demo-card" href={d.url}>
             <span class="sw" aria-hidden="true">{d.c.map((c) => <i style={`background:${c}`}></i>)}</span>
             <span class="g">{d.g}</span>
             <b>{d.n}</b>

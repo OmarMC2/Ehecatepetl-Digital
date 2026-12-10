@@ -3,157 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tlapalería El Martillo, demo</title>
-<meta name="claude:search" content="Página de demostración para una ferretería y tlapalería: portada con caja de herramientas ilustrada, buscador de productos con categorías, botón para preguntar existencia por WhatsApp, servicios como copias de llaves y mezcla de pintura, horario y ubicación. Amarillo de seguridad, negro y azul.">
-<meta name="description" content="Demo de página web para ferretería y tlapalería: productos, servicios y pedidos por WhatsApp.">
+<title>Ferretería El Martillo, demo</title>
+<meta name="claude:search" content="Página de demostración para una ferretería y tlapalería con estilo industrial de catálogo de proveedor: portada con plano técnico de herramientas, buscador y lista de productos con código, unidad y precio, cotizador que suma cantidades y manda la cotización por WhatsApp, servicios de mostrador y precios para contratistas. Gris acero, concreto y naranja de seguridad.">
+<meta name="description" content="Demo de página web para ferretería y tlapalería: catálogo, cotizador por WhatsApp, entregas en obra y precios para contratistas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday y práctico: la ferretería de confianza de la colonia
-   IDEA el letrero amarillo de obra y el mostrador con su catálogo
-   PICTURE una caja de herramientas abierta con martillo, llave, brocha y tornillos, sobre franja de precaución
-   COLOUR amarillo seguridad #ffcc00 dominante, negro #111 tinta, azul #1d4ed8 acento
-   TYPE Archivo Black + Archivo
-   LAYOUT título y caja lado a lado sobre amarillo; debajo el buscador es la herramienta principal */
-:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#4d4d4d;--am:#ffcc00;--az:#1d4ed8;--line:#e6e6e6;--gris:#f4f4f2;--wa:#1faa59}
+/* VOICE trabajo serio: proveedor de confianza para casa, obra y oficio
+   IDEA el catálogo del proveedor y la nota de remisión del mostrador
+   PICTURE un plano técnico en línea blanca sobre acero: llave, martillo y tubería con cotas
+   COLOUR concreto #efeeea de fondo, acero #24282c dominante, naranja seguridad #f26a1b de acento
+   TYPE Barlow Condensed + Barlow
+   LAYOUT barra superior de datos, portada en dos columnas sobre acero, catálogo en lista con cotizador fijo a la derecha; en celular el cotizador va en barra abajo */
+:root{color-scheme:light;--bg:#efeeea;--ink:#1b1d1f;--soft:#5a6066;--acero:#24282c;--acero2:#33393f;--nar:#f26a1b;--blanco:#fff;--line:#d6d4cd;--wa:#1faa59}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,6vw,68px)}
-h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:18px}
-h3{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:.98;margin:0;text-transform:uppercase;letter-spacing:.005em}
+h1{font-size:clamp(44px,6.4vw,84px)}
+h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:20px}
+h3{font-size:24px}
 p{margin:0 0 12px}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
-.band>*{max-width:1180px;margin-left:auto;margin-right:auto}
 .demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
 .demo a{color:#ff9f1c;font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.datos{background:var(--ink);color:#c9ccd0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:8px;padding-bottom:8px}
+.datos b{color:#fff;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding-top:14px;padding-bottom:14px;background:var(--blanco);border-bottom:4px solid var(--nar)}
+.marca{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;text-transform:uppercase;color:var(--ink);text-decoration:none;line-height:1}
+.marca svg{width:40px;height:40px}
+.marca small{display:block;font-family:Barlow,sans-serif;font-weight:600;font-size:12px;color:var(--soft);text-transform:none;letter-spacing:.02em}
+.nav nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+.nav nav a:hover{color:var(--nar)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;background:var(--nar);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;font-size:15px;transition:background .15s}
+.btn:hover{background:#d95a10}
+.btn.dk{background:var(--ink)}
+.btn.dk:hover{background:#000}
 .btn.wa{background:var(--wa)}
-.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--az);outline-offset:3px}
-.hero{background:var(--am)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:center}
-.marca{display:inline-block;background:var(--ink);color:var(--am);font-family:"Archivo Black",sans-serif;padding:6px 14px;border-radius:6px;margin-bottom:18px;font-size:18px}
-.hero p.sub{font-size:19px;margin:16px 0 22px;max-width:44ch}
-.fig{position:relative;height:clamp(240px,30vw,360px)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.martillo{animation:golpe 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:90% 90%}
-@keyframes golpe{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-18deg)}88%{transform:rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){.martillo{animation:none}html{scroll-behavior:auto}}
-.precaucion{height:18px;background:repeating-linear-gradient(-45deg,var(--ink) 0 18px,var(--am) 18px 36px)}
-.buscador{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.buscador input{flex:1 1 260px;font:inherit;font-size:16px;min-height:52px;padding:10px 16px;border:3px solid var(--ink);border-radius:10px}
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.cats button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:inherit;font-weight:600;cursor:pointer}
-.cats button[aria-pressed=true]{background:var(--ink);color:var(--am)}
-.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.prod{border:2px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
-.prod:hover{border-color:var(--ink);transform:translateY(-3px)}
-.prod .cat{font-size:13px;font-weight:600;color:var(--az)}
-.prod b{font-size:17px;line-height:1.25}
-.prod .p{font-weight:800;font-size:20px;white-space:nowrap}
-.prod .p small{font-size:14px;color:var(--soft);font-weight:600}
-.prod .btn{margin-top:auto;align-self:flex-start}
-.none{color:var(--soft);padding:14px 0}
-.nota{color:var(--soft);font-size:14px;margin-top:16px}
-.serv{background:var(--gris)}
-.serv .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.serv article{background:#fff;border-radius:14px;padding:22px;border-top:6px solid var(--am)}
-.serv h3{margin-bottom:8px}
-.serv p{color:var(--soft);font-size:15px;margin:0}
-.vis .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.vis article{border:2px solid var(--ink);border-radius:14px;padding:22px}
-.vis h3{margin-bottom:10px}
-.hor{width:100%;border-collapse:collapse}
-.hor td{padding:6px 0;border-bottom:1px solid var(--line)}
-.hor td:last-child{text-align:right;white-space:nowrap}
-footer{background:var(--ink);color:#ddd;text-align:center;font-size:14px;padding:22px 16px}
-@media(max-width:900px){.hero .in,.vis .grid{grid-template-columns:minmax(0,1fr)}.serv .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.serv .grid{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--nar);outline-offset:2px}
+.hero{background:var(--acero);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(32px,5vw,64px);background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:28px 28px}
+.hero p.sub{color:#c9ccd0;font-size:18px;max-width:46ch;margin:18px 0 24px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.sellos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sellos span{border:1px solid #ffffff3a;padding:6px 12px;font-size:14px;font-weight:600;color:#e6e7e9}
+.plano{position:relative;height:clamp(240px,28vw,360px)}
+.plano svg{position:absolute;inset:0;width:100%;height:100%}
+.plano .t{stroke-dasharray:900;stroke-dashoffset:900;animation:traza 2.6s ease forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.plano .t{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.deptos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--blanco);border-bottom:1px solid var(--line)}
+.deptos button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 16px;border:0;border-right:1px solid var(--line);background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-height:96px}
+.deptos button:last-child{border-right:0}
+.deptos button svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.deptos button b{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;text-transform:uppercase}
+.deptos button[aria-pressed=true]{background:var(--ink);color:#fff}
+.deptos button[aria-pressed=true] svg{stroke:var(--nar)}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.busca{display:flex;gap:0;margin-bottom:14px}
+.busca input{flex:1;font:inherit;font-size:16px;min-height:52px;padding:10px 16px;border:2px solid var(--ink);border-right:0;background:#fff}
+.busca span{display:grid;place-items:center;width:52px;background:var(--ink)}
+.busca svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.cuenta{font-size:14px;color:var(--soft);margin-bottom:8px}
+.lista{background:#fff;border:1px solid var(--line)}
+.fila{display:grid;grid-template-columns:84px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila:hover{background:#fafaf8}
+.cod{font-family:"Barlow Condensed",sans-serif;font-weight:600;color:var(--soft);font-size:15px}
+.fila b{font-weight:600;display:block;line-height:1.3}
+.fila small{color:var(--soft);font-size:13px}
+.fila small.ok::before{content:"● ";color:#1f9d55}
+.pr{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;white-space:nowrap;text-align:right}
+.pr small{display:block;font-family:Barlow,sans-serif;font-weight:500;font-size:12px;color:var(--soft)}
+.add{width:44px;height:44px;border:2px solid var(--ink);background:#fff;font:700 22px Barlow,sans-serif;cursor:pointer}
+.add:hover{background:var(--ink);color:#fff}
+.add.en{background:var(--nar);border-color:var(--nar);color:#fff}
+.vacio{padding:22px 14px;color:var(--soft)}
+.coti{position:sticky;top:16px;background:#fff;border:2px solid var(--ink)}
+.coti h3{background:var(--ink);color:#fff;padding:14px 16px;font-size:24px}
+.coti .cuerpo{padding:16px}
+.coti ul{list-style:none;padding:0;margin:0 0 10px;max-height:300px;overflow:auto}
+.coti li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.coti li .q{display:flex;align-items:center;gap:4px}
+.coti li .q button{width:32px;height:32px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.coti li .q output{min-width:26px;text-align:center;font-weight:700}
+.coti li .s{text-align:right;font-weight:600;white-space:nowrap;align-self:center}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;margin:8px 0 4px}
+.coti .nota,.nota{font-size:13px;color:var(--soft)}
+.coti label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.coti select{width:100%;font:inherit;font-size:16px;min-height:46px;border:1px solid var(--line);padding:8px 10px;background:#fff}
+.coti .btn{width:100%;margin-top:14px}
+.coti .btn[disabled]{opacity:.45;cursor:not-allowed}
+.serv{background:var(--acero);color:#fff;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.serv .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff22;border:1px solid #ffffff22}
+.serv article{background:var(--acero);padding:22px}
+.serv article h3{color:var(--nar);margin-bottom:8px}
+.serv article p{color:#c9ccd0;font-size:15px;margin:0}
+.contra{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.contra ul{padding-left:20px;margin:0}
+.contra li{margin-bottom:6px}
+.caja{background:#fff;border-left:6px solid var(--nar);padding:24px}
+.caja table{width:100%;border-collapse:collapse;font-size:15px}
+.caja td{padding:8px 0;border-bottom:1px solid var(--line)}
+.caja td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+footer{background:var(--ink);color:#aab0b6;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding-top:24px;padding-bottom:24px}
+.barra{display:none}
+@media(max-width:1000px){.cat{grid-template-columns:minmax(0,1fr)}.coti{position:static}.deptos{grid-template-columns:repeat(3,minmax(0,1fr))}.deptos button:nth-child(3){border-right:0}.deptos button:nth-child(-n+3){border-bottom:1px solid var(--line)}.serv .g{grid-template-columns:repeat(2,minmax(0,1fr))}.nav nav{display:none}.barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#fff;padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}body{padding-bottom:70px}}
+@media(max-width:760px){.hero,.contra{grid-template-columns:minmax(0,1fr)}.plano{height:220px}}
+@media(max-width:520px){.fila{grid-template-columns:minmax(0,1fr) auto auto}.cod{display:none}.serv .g{grid-template-columns:minmax(0,1fr)}.deptos{grid-template-columns:repeat(2,minmax(0,1fr))}.deptos button{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.deptos button:nth-child(2n){border-right:0!important}}
 </style>
 </head>
 <body>
 <div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20ferreter%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
-<header class="band hero">
-  <div class="in">
-    <div>
-      <span class="marca">Tlapalería El Martillo</span>
-      <h1>Lo que necesitas para tu casa u obra, aquí cerquita</h1>
-      <p class="sub">Herramienta, plomería, electricidad, pintura y material. Pregunta por WhatsApp si lo tenemos y te lo apartamos.</p>
-      <a class="btn" href="#productos">Buscar un producto</a>
-    </div>
-    <div class="fig" aria-hidden="true">
-      <svg viewBox="0 0 420 340" preserveAspectRatio="xMidYMid meet">
-        <ellipse cx="210" cy="318" rx="170" ry="12" fill="#000" opacity=".15"/>
-        <path d="M60 170h300v130a14 14 0 0 1-14 14H74a14 14 0 0 1-14-14z" fill="#c62828"/>
-        <rect x="60" y="170" width="300" height="34" fill="#e53935"/>
-        <rect x="60" y="204" width="300" height="8" fill="#000" opacity=".15"/>
-        <rect x="180" y="226" width="60" height="22" rx="4" fill="#d9d9d9"/>
-        <path d="M150 170v-30a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v30" fill="none" stroke="#333" stroke-width="12"/>
-        <g transform="translate(108 70) rotate(-20)"><rect x="-8" y="0" width="16" height="110" rx="6" fill="#1d4ed8"/><rect x="-8" y="0" width="16" height="40" rx="6" fill="#ffcc00"/><path d="M-12 110h24l-4 18h-16z" fill="#bbb"/></g>
-        <g transform="translate(300 50) rotate(30)"><path d="M-10 0h20v120h-20z" fill="#9e9e9e"/><circle cx="0" cy="-6" r="22" fill="#9e9e9e"/><circle cx="0" cy="-10" r="10" fill="#ffcc00"/></g>
-        <g class="martillo"><g transform="translate(210 30)"><rect x="-7" y="10" width="14" height="140" rx="6" fill="#8d5a2b"/><path d="M-46 0h70a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-70c-10 0-16-8-16-18s6-18 16-18z" fill="#424242"/><path d="M-46 4h70" stroke="#fff" stroke-width="3" opacity=".3"/></g></g>
-        <g fill="#757575"><circle cx="110" cy="290" r="7"/><circle cx="135" cy="296" r="6"/><circle cx="300" cy="292" r="7"/><circle cx="320" cy="285" r="5"/></g>
-      </svg>
-    </div>
-  </div>
+<div class="datos pad"><span><b>Abierto hoy</b> 8:00 a 20:00</span><span><b>Entregas en obra</b> en Ecatepec</span><span><b>Pagos</b> efectivo, tarjeta y transferencia</span></div>
+<header class="nav pad">
+  <a class="marca" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1b1d1f"/><path d="M9 14h16l3 3v3l-3 3H9z" fill="#f26a1b"/><rect x="16" y="20" width="5" height="13" fill="#fff"/></svg><span>Ferretería El Martillo<small>Ferretería y tlapalería</small></span></a>
+  <nav><a href="#catalogo">Catálogo</a><a href="#servicios">Servicios</a><a href="#contratistas">Contratistas</a></nav>
+  <a class="btn" href="#catalogo">Cotizar</a>
 </header>
-<div class="precaucion" aria-hidden="true"></div>
 <main>
-<section class="band" id="productos">
-  <h2>¿Lo tenemos? Búscalo</h2>
-  <div class="buscador"><label for="q" class="sr" style="position:absolute;left:-9999px">Buscar producto</label><input id="q" type="search" placeholder="Escribe: cemento, foco, pintura, llave..." autocomplete="off"></div>
-  <div class="cats" id="cats"></div>
-  <div class="prods" id="prods"></div>
-  <p class="nota">Productos y precios de ejemplo para esta demostración.</p>
-</section>
-<section class="band serv">
-  <h2>Servicios en mostrador</h2>
-  <div class="grid">
-    <article><h3>Copias de llaves</h3><p>Llaves sencillas y de seguridad al momento.</p></article>
-    <article><h3>Pintura a tu gusto</h3><p>Igualamos el color que traigas en la máquina.</p></article>
-    <article><h3>Cortes a medida</h3><p>Tubo, cadena, cable y vidrio cortados al tamaño.</p></article>
-    <article><h3>Entrega en obra</h3><p>Llevamos cemento, varilla y material a tu domicilio.</p></article>
+<section class="hero pad">
+  <div>
+    <h1>Material y herramienta para tu casa y tu obra</h1>
+    <p class="sub">Construcción, plomería, electricidad, pintura y cerrajería. Arma tu cotización aquí, mándala por WhatsApp y te la tenemos lista en mostrador o en tu obra.</p>
+    <div class="ctas"><a class="btn" href="#catalogo">Armar cotización</a><a class="btn dk" href="#contratistas">Precio para contratistas</a></div>
+    <div class="sellos"><span>Más de 3,000 productos</span><span>Entrega el mismo día</span><span>Facturamos</span></div>
+  </div>
+  <div class="plano" aria-hidden="true">
+    <svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g opacity=".9">
+        <path class="t" d="M60 250l120-120M86 276l120-120M60 250c-14 14-14 26 0 40l0 0c14 14 26 14 40 0M180 130c-6-26 10-50 36-54l-14 22 10 14 20-4c-4 26-30 42-56 36"/>
+        <path class="t" style="animation-delay:.4s" d="M300 70h110v34H300zM340 104v170M330 274h20M300 70c-10 0-18 8-18 17s8 17 18 17"/>
+        <path class="t" style="animation-delay:.8s" d="M230 300h170M260 300v-40h60v40M320 280h40v-30h40"/>
+      </g>
+      <g stroke="#f26a1b" stroke-width="1.4" opacity=".9">
+        <path d="M60 300h146M60 296v8M206 296v8"/><path d="M430 70v204M426 70h8M426 274h8"/>
+      </g>
+      <g fill="#f26a1b" stroke="none" font-family="Barlow Condensed,sans-serif" font-size="16" font-weight="600">
+        <text x="120" y="318">300 mm</text><text x="440" y="176">16 oz</text>
+      </g>
+    </svg>
   </div>
 </section>
-<section class="band vis">
-  <h2>Visítanos</h2>
-  <div class="grid">
-    <article><h3>Horario</h3><table class="hor"><tr><td>Lunes a sábado</td><td>8:00 a 20:00</td></tr><tr><td>Domingo</td><td>9:00 a 15:00</td></tr></table></article>
-    <article><h3>Dirección</h3><p>Av. de ejemplo 300, Ecatepec, Edo. Méx.</p><a class="btn" href="https://maps.google.com/?q=Ecatepec">Cómo llegar</a></article>
-    <article><h3>Pagos</h3><p>Efectivo, tarjeta y transferencia. Precios especiales para albañiles y plomeros.</p></article>
+<div class="deptos" id="deptos" aria-label="Departamentos"></div>
+
+<section class="cat pad" id="catalogo">
+  <div>
+    <h2>Catálogo</h2>
+    <div class="busca"><label for="q" style="position:absolute;left:-9999px">Buscar producto</label><input id="q" type="search" placeholder="Busca por nombre o código: cemento, foco, PVC…" autocomplete="off"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></span></div>
+    <p class="cuenta" id="cuenta"></p>
+    <div class="lista" id="lista"></div>
+    <p class="nota" style="margin-top:12px">Productos, códigos y precios de ejemplo para esta demostración. ¿No está en la lista? Pregúntanos, lo conseguimos.</p>
+  </div>
+  <aside class="coti" id="coti" aria-live="polite">
+    <h3>Tu cotización</h3>
+    <div class="cuerpo">
+      <ul id="items"></ul>
+      <p class="nota" id="c-vacio">Agrega productos con el botón +.</p>
+      <div class="tot"><span>Total</span><span id="tot">$0</span></div>
+      <p class="nota">Precio de mostrador, IVA incluido.</p>
+      <label for="ent">Entrega</label>
+      <select id="ent"><option>Recojo en mostrador</option><option>Entrega en obra o domicilio</option></select>
+      <button class="btn wa" id="enviar" disabled>Mandar cotización por WhatsApp</button>
+    </div>
+  </aside>
+</section>
+
+<section class="serv pad" id="servicios">
+  <h2>Servicios en mostrador</h2>
+  <div class="g">
+    <article><h3>Copia de llaves</h3><p>Llaves sencillas, de seguridad y de auto al momento.</p></article>
+    <article><h3>Igualación de pintura</h3><p>Traes la muestra y la igualamos en máquina, en vinílica o esmalte.</p></article>
+    <article><h3>Cortes a medida</h3><p>Tubo, cadena, cable, malla y vidrio al tamaño que necesitas.</p></article>
+    <article><h3>Entrega en obra</h3><p>Cemento, varilla, block y material pesado hasta tu obra.</p></article>
+  </div>
+</section>
+
+<section class="contra pad" id="contratistas">
+  <div>
+    <h2>Precio especial para contratistas</h2>
+    <p>Albañiles, plomeros, electricistas y pintores: regístrate y obtén precio de mayoreo, crédito a 15 días y entregas programadas.</p>
+    <ul><li>Descuento por volumen desde la primera compra</li><li>Apartado de material para tu obra</li><li>Factura al momento</li></ul>
+    <p style="margin-top:18px"><a class="btn" href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20ferreter%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD.%20(Ejemplo)%20Quiero%20registrarme%20como%20contratista">Registrarme por WhatsApp</a></p>
+  </div>
+  <div class="caja">
+    <h3 style="margin-bottom:10px">Visítanos</h3>
+    <table><tr><td>Lunes a sábado</td><td>8:00 a 20:00</td></tr><tr><td>Domingo</td><td>9:00 a 15:00</td></tr><tr><td>Dirección</td><td>Av. de ejemplo 300, Ecatepec</td></tr></table>
+    <p style="margin-top:14px"><a class="btn dk sm" href="https://maps.google.com/?q=Ecatepec">Cómo llegar</a></p>
   </div>
 </section>
 </main>
-<footer>Tlapalería El Martillo es un negocio ficticio. Demo hecha por Ehecatepetl Digital.</footer>
+<footer class="pad"><span>Ferretería El Martillo es un negocio ficticio. Demo hecha por Ehecatepetl Digital.</span><span>Ferretería y tlapalería · Ecatepec</span></footer>
+<div class="barra" aria-hidden="true"><span><b id="b-tot">$0</b> · <span id="b-n">0</span> productos</span><a class="btn sm" href="#coti">Ver cotización</a></div>
 <script>
 {
-  const prods = [
-    ['Cemento gris 50 kg', 'Construcción', 245, 'bulto'], ['Varilla 3/8"', 'Construcción', 165, 'pieza'], ['Arena', 'Construcción', 30, 'bote'],
-    ['Pintura vinílica blanca 19 L', 'Pintura', 1150, 'cubeta'], ['Brocha 3"', 'Pintura', 45, 'pieza'], ['Rodillo con charola', 'Pintura', 95, 'juego'], ['Thinner', 'Pintura', 60, 'litro'],
-    ['Foco LED 9 W', 'Electricidad', 35, 'pieza'], ['Cable calibre 12', 'Electricidad', 18, 'metro'], ['Apagador sencillo', 'Electricidad', 38, 'pieza'], ['Cinta de aislar', 'Electricidad', 22, 'pieza'],
-    ['Llave para lavabo', 'Plomería', 220, 'pieza'], ['Tubo PVC 1/2"', 'Plomería', 75, 'tramo'], ['Cinta teflón', 'Plomería', 12, 'pieza'], ['Flotador para tinaco', 'Plomería', 140, 'pieza'],
-    ['Martillo de uña', 'Herramienta', 180, 'pieza'], ['Juego de desarmadores', 'Herramienta', 210, 'juego'], ['Flexómetro 5 m', 'Herramienta', 95, 'pieza'], ['Pinzas de electricista', 'Herramienta', 160, 'pieza'],
-    ['Candado 40 mm', 'Cerrajería', 120, 'pieza'], ['Chapa para puerta', 'Cerrajería', 350, 'pieza'],
-  ].map(([n, c, p, u]) => ({ n, c, p, u }));
-  const cats = ['Todo', ...new Set(prods.map((x) => x.c))];
-  let cat = 'Todo';
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const wa = (n) => 'https://wa.me/525532627476?text=' + encodeURIComponent(`Hola, vi la demo de ferretería y quiero una página así.\n(Ejemplo) ¿Tienen ${n}?`);
-  const renderCats = () => { $('cats').innerHTML = cats.map((c) => `<button type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join(''); };
-  const render = () => {
-    const q = norm($('q').value.trim());
-    const list = prods.filter((x) => (cat === 'Todo' || x.c === cat) && (!q || norm(x.n).includes(q)));
-    $('prods').innerHTML = list.length ? list.map((x) => `<article class="prod"><span class="cat">${esc(x.c)}</span><b>${esc(x.n)}</b><span class="p">$${x.p.toLocaleString('es-MX')} <small>/ ${esc(x.u)}</small></span><a class="btn wa sm" href="${wa(x.n)}" target="_blank" rel="noopener">¿Lo tienen?</a></article>`).join('')
-      : `<p class="none">No lo encontramos en la lista, pero pregúntanos: <a class="btn wa sm" href="${wa($('q').value.trim() || 'un producto')}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></p>`;
+  const ic = {
+    Todo: '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+    'Construcción': '<path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/>',
+    'Plomería': '<path d="M4 8h8v4h8M12 8V4M20 12v8"/>',
+    'Electricidad': '<path d="M13 3L6 13h6l-1 8 7-10h-6z"/>',
+    'Pintura': '<path d="M5 4h12v6H5zM17 7h2v5h-8v3M10 15h2v6h-2z"/>',
+    'Herramienta': '<path d="M14 4l6 6-3 3-6-6zM11 7L4 14l6 6 7-7"/>',
   };
-  $('cats').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; renderCats(); render(); });
-  $('q').addEventListener('input', render);
-  renderCats(); render();
+  const P = [
+    ['CON-001','Cemento gris 50 kg','Construcción',245,'bulto'],['CON-014','Mortero 50 kg','Construcción',198,'bulto'],['CON-022','Varilla 3/8" × 12 m','Construcción',165,'pieza'],['CON-030','Block 12 × 20 × 40','Construcción',14,'pieza'],['CON-041','Alambre recocido','Construcción',38,'kg'],
+    ['PLO-003','Tubo PVC hidráulico 1/2"','Plomería',75,'tramo 6 m'],['PLO-010','Codo PVC 1/2" × 90°','Plomería',6,'pieza'],['PLO-018','Llave para lavabo','Plomería',220,'pieza'],['PLO-025','Flotador para tinaco','Plomería',140,'pieza'],['PLO-031','Cinta teflón','Plomería',12,'pieza'],
+    ['ELE-002','Cable THW calibre 12','Electricidad',18,'metro'],['ELE-009','Foco LED 9 W luz blanca','Electricidad',35,'pieza'],['ELE-015','Apagador sencillo','Electricidad',38,'pieza'],['ELE-021','Centro de carga 2 polos','Electricidad',310,'pieza'],
+    ['PIN-004','Pintura vinílica blanca 19 L','Pintura',1150,'cubeta'],['PIN-011','Impermeabilizante 5 años 19 L','Pintura',1390,'cubeta'],['PIN-016','Rodillo 9" con charola','Pintura',95,'juego'],['PIN-020','Thinner estándar','Pintura',60,'litro'],
+    ['HER-005','Martillo de uña 16 oz','Herramienta',180,'pieza'],['HER-012','Flexómetro 5 m','Herramienta',95,'pieza'],['HER-019','Juego de desarmadores 6 pzas','Herramienta',210,'juego'],['HER-027','Taladro percutor 1/2"','Herramienta',1290,'pieza'],
+  ].map(([c, n, d, p, u]) => ({ c, n, d, p, u }));
+  const deps = Object.keys(ic);
+  let dep = 'Todo';
+  const q = {};
+  const $ = (id) => document.getElementById(id);
+  const m = (x) => '$' + x.toLocaleString('es-MX');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (k) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[k]));
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const drawDeps = () => { $('deptos').innerHTML = deps.map((d) => `<button type="button" aria-pressed="${d === dep}" data-d="${d}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[d]}</svg><b>${d}</b></button>`).join(''); };
+  const drawList = () => {
+    const t = norm($('q').value.trim());
+    const L = P.filter((x) => (dep === 'Todo' || x.d === dep) && (!t || norm(x.n + ' ' + x.c).includes(t)));
+    $('cuenta').textContent = `${L.length} productos${dep !== 'Todo' ? ' en ' + dep : ''}`;
+    $('lista').innerHTML = L.length ? L.map((x) => `<div class="fila"><span class="cod">${x.c}</span><div><b>${esc(x.n)}</b><small class="ok">Disponible · ${x.d}</small></div><span class="pr">${m(x.p)}<small>por ${x.u}</small></span><button class="add ${q[x.c] ? 'en' : ''}" data-c="${x.c}" aria-label="Agregar ${esc(x.n)}">${q[x.c] ? '✓' : '+'}</button></div>`).join('')
+      : `<div class="vacio">No encontramos "${esc($('q').value)}" en la lista. Mándanos la pregunta en tu cotización y te decimos si lo tenemos.</div>`;
+  };
+  const drawCoti = () => {
+    const S = P.filter((x) => q[x.c]);
+    const tot = S.reduce((a, x) => a + x.p * q[x.c], 0);
+    $('items').innerHTML = S.map((x) => `<li><span>${esc(x.n)}</span><span class="s">${m(x.p * q[x.c])}</span><span class="q"><button type="button" data-c="${x.c}" data-d="-1" aria-label="Menos">−</button><output>${q[x.c]}</output><button type="button" data-c="${x.c}" data-d="1" aria-label="Más">+</button> <small style="color:var(--soft)">${x.u}</small></span></li>`).join('');
+    $('c-vacio').hidden = S.length > 0;
+    $('tot').textContent = m(tot); $('b-tot').textContent = m(tot);
+    $('b-n').textContent = S.length;
+    $('enviar').disabled = !S.length;
+    return { S, tot };
+  };
+  const all = () => { drawDeps(); drawList(); drawCoti(); };
+  $('deptos').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { dep = b.dataset.d; all(); } });
+  $('q').addEventListener('input', drawList);
+  $('lista').addEventListener('click', (e) => { const b = e.target.closest('.add'); if (!b) return; const c = b.dataset.c; q[c] = q[c] ? 0 : 1; if (!q[c]) delete q[c]; all(); });
+  $('items').addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (!b) return; const c = b.dataset.c; q[c] = (q[c] || 0) + Number(b.dataset.d); if (q[c] <= 0) delete q[c]; all(); });
+  $('enviar').addEventListener('click', () => {
+    const { S, tot } = drawCoti();
+    const msg = `Hola, vi la demo de ferretería y quiero una página así.\n(Ejemplo de cotización)\n${S.map((x) => `${q[x.c]} ${x.u} · ${x.n} (${x.c})`).join('\n')}\nEntrega: ${$('ent').value}\nTotal: ${m(tot)}`;
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/525532627476?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  q['CON-001'] = 10; q['CON-022'] = 6;
+  all();
 }
 </script>
 </body>

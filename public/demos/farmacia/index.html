@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmacia Cerquita, demo</title>
+<meta name="claude:search" content="Página de demostración para una farmacia de barrio con estilo de aplicación: buscador grande de productos con existencia, pedido a domicilio con lista y foto de receta, consultorio con turno en vivo, servicios como toma de presión y glucosa, y promociones de la semana. Blanco, verde farmacia y azul.">
+<meta name="description" content="Demo de página web para farmacia: buscador de productos, pedidos a domicilio por WhatsApp, consultorio y promociones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE cotidiano y tranquilo: la farmacia de la esquina que resuelve rápido
+   IDEA una app de pedido: buscador al centro, tarjetas grandes y un carrito que se llena
+   PICTURE la cruz verde grande con el buscador encima y el turno del consultorio en vivo al lado
+   COLOUR blanco, verde farmacia #00a650 dominante, azul #1565c0 de apoyo, amarillo #ffd54f para ofertas
+   TYPE Figtree 900 + Figtree
+   LAYOUT buscador como protagonista arriba; abajo resultados y pedido lado a lado; en celular el pedido va en barra abajo */
+:root{color-scheme:light;--bg:#f6faf7;--ink:#13261b;--soft:#52665a;--verde:#00a650;--verde2:#e3f6ea;--azul:#1565c0;--amar:#ffd54f;--line:#dce9e0;--wa:#1faa59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 12px}
+.demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#ff9f1c;font-weight:700}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.w{max-width:1200px;margin:0 auto}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;padding-top:12px;padding-bottom:12px;background:#fff;border-bottom:1px solid var(--line)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;color:var(--ink);text-decoration:none}
+.marca svg{width:38px;height:38px}
+.abierto{display:inline-flex;align-items:center;gap:8px;background:var(--verde2);color:#05692f;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px}
+.abierto i{width:9px;height:9px;border-radius:50%;background:var(--verde);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.abierto i{animation:none}html{scroll-behavior:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;background:var(--verde);color:#fff;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#008c43;transform:translateY(-1px)}
+.btn.az{background:var(--azul)}
+.btn.wa{background:var(--wa)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px;border-radius:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.hero{background:var(--verde);color:#fff;padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,52px);position:relative;overflow:hidden}
+.hero .cruz{position:absolute;right:-60px;top:-40px;width:340px;height:340px;opacity:.14}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 32px;align-items:end;position:relative}
+.hero p.sub{color:#e5f7ec;font-size:18px;margin:12px 0 20px;max-width:46ch}
+.busca{display:flex;background:#fff;border-radius:18px;padding:6px;box-shadow:0 10px 0 -4px #0002}
+.busca input{flex:1;border:0;font:inherit;font-size:18px;padding:12px 14px;min-height:52px;border-radius:12px;color:var(--ink)}
+.busca input:focus{outline:none}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sug button{background:#ffffff26;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.sug button:hover{background:#ffffff40}
+.turno{background:#fff;color:var(--ink);border-radius:20px;padding:20px}
+.turno small{color:var(--soft);font-weight:600}
+.turno .num{font-size:64px;font-weight:900;line-height:1;color:var(--azul);margin:4px 0}
+.turno p{color:var(--soft);font-size:14px;margin:0 0 12px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding-top:28px;padding-bottom:48px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.prod .tag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--verde2);color:#05692f}
+.prod .tag.rx{background:#e3edfb;color:var(--azul)}
+.prod b{font-size:16px;line-height:1.25}
+.prod small{color:var(--soft)}
+.prod .p{font-weight:900;font-size:22px;margin-top:auto}
+.prod .p s{font-weight:600;font-size:14px;color:var(--soft);margin-left:6px}
+.prod .btn{margin-top:6px}
+.vacio{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:22px;color:var(--soft)}
+.ped{position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.ped h3{font-size:24px;margin-bottom:10px}
+.ped ul{list-style:none;padding:0;margin:0 0 8px}
+.ped li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ped li button{border:0;background:none;color:var(--soft);cursor:pointer;font:inherit;min-width:32px;min-height:32px}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:22px;margin:10px 0}
+.ped label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.ped input[type=text],.ped select{width:100%;font:inherit;font-size:16px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.rx-box{border:2px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--soft)}
+.rx-box input{font-size:14px;margin-top:6px;max-width:100%}
+.ped .btn{width:100%;margin-top:14px}
+.ped .btn[disabled]{opacity:.45;cursor:not-allowed}
+.nota{font-size:13px;color:var(--soft)}
+.serv{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:44px;padding-bottom:44px}
+.serv .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.serv article{border-radius:18px;padding:20px;background:var(--bg)}
+.serv .ic{width:44px;height:44px;border-radius:12px;background:var(--verde);display:grid;place-items:center;margin-bottom:12px}
+.serv .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.serv .p{font-weight:800;color:var(--azul)}
+.serv p{color:var(--soft);font-size:15px;margin:6px 0}
+.promos{padding-top:44px;padding-bottom:44px}
+.promos .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.promo{background:var(--amar);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.promo b{font-size:30px;font-weight:900;line-height:1}
+.promo span{font-weight:600}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:48px}
+.info article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+footer{background:var(--ink);color:#b8c9be;font-size:14px;padding-top:22px;padding-bottom:22px;text-align:center}
+.barra{display:none}
+@media(max-width:960px){.hero .in,.app{grid-template-columns:minmax(0,1fr)}.ped{position:static}.serv .g{grid-template-columns:repeat(2,minmax(0,1fr))}.promos .g,.info{grid-template-columns:minmax(0,1fr)}.barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#fff;padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}body{padding-bottom:70px}}
+@media(max-width:520px){.serv .g{grid-template-columns:minmax(0,1fr)}.nav .abierto{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20farmacia%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
+<header class="nav pad">
+  <a class="marca" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#00a650"/><path d="M16 8h8v8h8v8h-8v8h-8v-8H8v-8h8z" fill="#fff"/></svg>Farmacia Cerquita</a>
+  <span class="abierto"><i></i>Abierto las 24 horas</span>
+  <a class="btn sm" href="#pedido">Pedir a domicilio</a>
+</header>
+<main>
+<section class="hero pad">
+  <svg class="cruz" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 2h12v12h12v12H26v12H14V26H2V14h12z" fill="#fff"/></svg>
+  <div class="in w">
+    <div>
+      <h1>Lo que necesitas, a domicilio en 30 minutos</h1>
+      <p class="sub">Busca tu producto, arma tu pedido y mándalo por WhatsApp. Consultorio médico y toma de presión sin cita.</p>
+      <div class="busca"><label for="q" style="position:absolute;left:-9999px">Buscar producto</label><input id="q" type="search" placeholder="¿Qué buscas? Paracetamol, suero, pañales…" autocomplete="off"></div>
+      <div class="sug" id="sug"></div>
+    </div>
+    <div class="turno" aria-live="polite">
+      <small>Consultorio médico · turno actual</small>
+      <div class="num" id="turno">A-12</div>
+      <p>Tiempo de espera aproximado: <b id="espera">15 min</b>. Consulta general $60.</p>
+      <a class="btn az sm" href="#pedido">Pedir turno por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="app pad w" id="pedido">
+  <div>
+    <h2 id="titulo-res">Lo más pedido</h2>
+    <div class="res" id="res"></div>
+    <p class="nota" style="margin-top:12px">Productos y precios de ejemplo para esta demostración. Los medicamentos con receta se surten al presentarla.</p>
+  </div>
+  <aside class="ped" aria-live="polite">
+    <h3>Tu pedido</h3>
+    <ul id="lista"></ul>
+    <p class="nota" id="vacio">Agrega productos desde el buscador.</p>
+    <div class="tot"><span>Total</span><span id="tot">$0</span></div>
+    <div class="rx-box"><b>¿Tienes receta?</b> Elige la foto y te la pediremos por WhatsApp al confirmar.<br><input type="file" id="rx" accept="image/*"></div>
+    <label for="col">Colonia</label>
+    <input type="text" id="col" placeholder="Por ejemplo: Jardines de Santa Clara">
+    <label for="pago">Pago</label>
+    <select id="pago"><option>Efectivo al recibir</option><option>Tarjeta al recibir</option><option>Transferencia</option></select>
+    <button class="btn wa" id="enviar" disabled>Pedir por WhatsApp</button>
+    <p class="nota" style="margin-top:10px">Envío gratis en pedidos desde $250.</p>
+  </aside>
+</section>
+
+<section class="serv pad">
+  <div class="w">
+    <h2>Servicios en farmacia</h2>
+    <div class="g">
+      <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></span><h3>Toma de presión</h3><p>Sin cita, en 5 minutos.</p><span class="p">Gratis</span></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span><h3>Glucosa</h3><p>Resultado al momento.</p><span class="p">$40</span></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M12 3v4M6 7h12v13H6zM9 12h6M12 9v6"/></svg></span><h3>Consulta general</h3><p>Médico en consultorio todos los días.</p><span class="p">$60</span></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M17 7l-9 9-3 1 1-3 9-9M4 20h6"/></svg></span><h3>Inyecciones</h3><p>Aplicación con tu receta.</p><span class="p">$30</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="promos pad w">
+  <h2>Promociones de la semana</h2>
+  <div class="g">
+    <div class="promo"><b>2 × 1</b><span>En suero oral sabor coco y fresa</span><small>Vigente hasta el domingo</small></div>
+    <div class="promo"><b>−20%</b><span>En pañales para bebé y adulto</span><small>En paquetes grandes</small></div>
+    <div class="promo"><b>Gratis</b><span>Toma de glucosa en compras desde $300</span><small>Pregunta en mostrador</small></div>
+  </div>
+</section>
+<section class="info pad w">
+  <article><h3>Horario</h3><p>Abierto las 24 horas, los 365 días.</p></article>
+  <article><h3>Dirección</h3><p>Av. de ejemplo 45, Ecatepec, Edo. Méx.</p><a class="btn sm" href="https://maps.google.com/?q=Ecatepec">Cómo llegar</a></article>
+  <article><h3>Consultorio</h3><p>Lunes a domingo, 8:00 a 22:00.</p></article>
+</section>
+</main>
+<footer class="pad">Farmacia Cerquita es un negocio ficticio. Demo hecha por Ehecatepetl Digital.</footer>
+<div class="barra" aria-hidden="true"><span><b id="b-tot">$0</b> · <span id="b-n">0</span> productos</span><a class="btn sm" href="#pedido">Ver pedido</a></div>
+<script>
+{
+  const P = [
+    ['Paracetamol 500 mg, 10 tabletas', 'Dolor y fiebre', 28, 0, 0], ['Ibuprofeno 400 mg, 10 tabletas', 'Dolor e inflamación', 45, 0, 0], ['Suero oral sabor coco 625 ml', 'Hidratación', 32, 0, 2],
+    ['Vitamina C 1 g, 10 efervescentes', 'Vitaminas', 85, 0, 0], ['Antigripal día y noche', 'Gripa', 95, 0, 0], ['Loratadina 10 mg, 10 tabletas', 'Alergias', 39, 0, 0],
+    ['Alcohol etílico 500 ml', 'Curación', 42, 0, 0], ['Gasas estériles, 10 piezas', 'Curación', 25, 0, 0], ['Cubrebocas, 10 piezas', 'Protección', 35, 0, 0],
+    ['Pañales etapa 4, 40 piezas', 'Bebé', 289, 0, 20], ['Toallitas húmedas, 80 piezas', 'Bebé', 49, 0, 0], ['Amoxicilina 500 mg', 'Antibiótico', 120, 1, 0],
+    ['Metformina 850 mg, 30 tabletas', 'Diabetes', 65, 1, 0], ['Losartán 50 mg, 30 tabletas', 'Presión', 98, 1, 0], ['Termómetro digital', 'Equipo', 89, 0, 0],
+  ].map(([n, c, p, rx, promo]) => ({ n, c, p, rx, promo }));
+  const sug = ['Dolor', 'Gripa', 'Bebé', 'Curación', 'Presión'];
+  const carrito = new Map();
+  const $ = (id) => document.getElementById(id);
+  const m = (x) => '$' + x.toLocaleString('es-MX');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (k) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[k]));
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const precio = (x) => x.promo === 2 ? x.p / 2 : x.promo ? Math.round(x.p * (1 - x.promo / 100)) : x.p;
+  $('sug').innerHTML = sug.map((s) => `<button type="button" data-s="${s}">${s}</button>`).join('');
+  const drawRes = () => {
+    const t = norm($('q').value.trim());
+    const L = t ? P.filter((x) => norm(x.n + ' ' + x.c).includes(t)) : P.slice(0, 9);
+    $('titulo-res').textContent = t ? `Resultados para "${$('q').value.trim()}"` : 'Lo más pedido';
+    $('res').innerHTML = L.length ? L.map((x, i) => {
+      const k = P.indexOf(x);
+      const pr = precio(x);
+      return `<div class="prod"><span class="tag ${x.rx ? 'rx' : ''}">${x.rx ? 'Requiere receta' : 'En existencia'}</span><b>${esc(x.n)}</b><small>${x.c}${x.promo === 2 ? ' · 2 × 1' : x.promo ? ' · −' + x.promo + '%' : ''}</small><span class="p">${m(pr)}${pr !== x.p ? `<s>${m(x.p)}</s>` : ''}</span><button class="btn sm" data-k="${k}">${carrito.has(k) ? 'Agregado ✓' : 'Agregar'}</button></div>`;
+    }).join('') : `<div class="vacio">No lo encontramos en la lista, pero agrégalo como nota en tu pedido y te decimos si lo tenemos.</div>`;
+  };
+  const drawPed = () => {
+    const items = [...carrito.entries()];
+    const tot = items.reduce((a, [k, n]) => a + precio(P[k]) * n, 0);
+    $('lista').innerHTML = items.map(([k, n]) => `<li><span>${n} × ${esc(P[k].n)}</span><span>${m(precio(P[k]) * n)} <button type="button" data-q="${k}" aria-label="Quitar">✕</button></span></li>`).join('');
+    $('vacio').hidden = items.length > 0;
+    $('tot').textContent = m(tot); $('b-tot').textContent = m(tot); $('b-n').textContent = items.length;
+    $('enviar').disabled = !items.length;
+    return { items, tot };
+  };
+  $('q').addEventListener('input', drawRes);
+  $('sug').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { $('q').value = b.dataset.s; drawRes(); document.getElementById('pedido').scrollIntoView({ behavior: 'smooth' }); } });
+  $('res').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (!b) return; const k = Number(b.dataset.k); carrito.set(k, (carrito.get(k) || 0) + 1); drawRes(); drawPed(); });
+  $('lista').addEventListener('click', (e) => { const b = e.target.closest('button[data-q]'); if (!b) return; carrito.delete(Number(b.dataset.q)); drawRes(); drawPed(); });
+  $('enviar').addEventListener('click', () => {
+    const { items, tot } = drawPed();
+    const rx = $('rx').files.length ? '\nTengo receta, te mando la foto.' : '';
+    const msg = `Hola, vi la demo de farmacia y quiero una página así.\n(Ejemplo de pedido)\n${items.map(([k, n]) => `${n} × ${P[k].n}`).join('\n')}\nColonia: ${$('col').value || '-'}\nPago: ${$('pago').value}\nTotal: ${m(tot)}${rx}`;
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/525532627476?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  let t = 12;
+  setInterval(() => { t = t >= 30 ? 1 : t + 1; $('turno').textContent = 'A-' + String(t).padStart(2, '0'); $('espera').textContent = (10 + (t % 3) * 5) + ' min'; }, 45000);
+  carrito.set(0, 1); carrito.set(2, 2);
+  drawRes(); drawPed();
+}
+</script>
+</body>
+</html>

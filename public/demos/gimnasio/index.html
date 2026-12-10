@@ -4,169 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gimnasio Fuerza Norte, demo</title>
-<meta name="claude:search" content="Página de demostración para un gimnasio de colonia: portada tipo cartel con pesa ilustrada, planes de membresía con precios, horario de clases por día con pestañas, formulario para pedir clase gratis por WhatsApp y ubicación. Azul cobalto, blanco y rosa intenso.">
-<meta name="description" content="Demo de página web para gimnasio: membresías, horario de clases y clase gratis por WhatsApp.">
+<meta name="claude:search" content="Página de demostración para un gimnasio con estilo oscuro de alto impacto: titular gigante con letras contorneadas, contador de cifras, calculadora que recomienda plan según días y objetivo, tabla semanal de clases, comparativa de membresías y formulario de clase gratis por WhatsApp. Negro, blanco y rojo.">
+<meta name="description" content="Demo de página web para gimnasio: calculadora de plan, horario de clases, membresías y clase gratis por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion con energía: cartel de gimnasio de barrio
-   IDEA el pizarrón de clases y el cartel de promoción pegado en la entrada
-   PICTURE una pesa grande en diagonal con discos de colores, líneas de movimiento
-   COLOUR azul cobalto #1f3bff dominante, blanco, rosa intenso #ff3d6e acento
-   TYPE Anton (cartel) + Inter
-   LAYOUT cartel a todo lo ancho con la pesa; planes en tres columnas; horario como lista de horas grandes */
-:root{color-scheme:light;--bg:#fff;--ink:#0d0f1a;--soft:#4c5068;--co:#1f3bff;--rosa:#ff3d6e;--line:#e3e5ef;--gris:#f3f4fa;--wa:#1faa59}
+/* VOICE alto impacto: un gimnasio que te reta, oscuro y directo
+   IDEA el muro del gimnasio: letras enormes pintadas, la pizarra de clases y la báscula de resultados
+   PICTURE el titular gigante FUERZA NORTE, con una palabra contorneada, y la calculadora de plan funcionando al lado
+   COLOUR negro #0d0d0f, blanco, rojo #ff2e2e de acento, gris acero
+   TYPE Big Shoulders Display 900 + Inter
+   LAYOUT bloques a todo lo ancho, esquinas rectas, rejillas marcadas; en celular todo en una columna */
+:root{color-scheme:dark;--bg:#0d0d0f;--ink:#f4f4f5;--soft:#a1a1aa;--rojo:#ff2e2e;--acero:#1c1c21;--line:#2b2b31;--wa:#1faa59}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:.005em;margin:0;text-wrap:balance}
-h1{font-size:clamp(46px,8vw,96px)}
-h2{font-size:clamp(32px,4.5vw,52px);margin-bottom:18px}
-h3{font-size:26px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.88;margin:0;text-transform:uppercase}
+h2{font-size:clamp(44px,7vw,92px);margin-bottom:24px}
+h3{font-size:30px}
 p{margin:0 0 12px}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
-.band>*{max-width:1180px;margin-left:auto;margin-right:auto}
 .demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
 .demo a{color:#ff9f1c;font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--rosa);color:#fff;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px) scale(1.02)}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.marca{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:26px;letter-spacing:.02em}
+.marca b{color:var(--rojo)}
+.nav nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 0}
+.nav nav a:hover{color:var(--rojo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--rojo);color:#fff;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer;text-transform:uppercase;letter-spacing:.02em;transition:background .15s,transform .15s}
+.btn:hover{background:#ff5252;transform:translateY(-2px)}
 .btn.wa{background:var(--wa)}
-.btn.out{background:#fff;color:var(--co)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
-.hero{background:var(--co);color:#fff;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;align-items:center}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.marca{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.02em}
-.marca span{color:var(--rosa)}
-.hero p.sub{font-size:19px;color:#dfe4ff;max-width:44ch;margin:16px 0 24px}
+.btn.out{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hero .t{padding-top:clamp(30px,5vw,64px);padding-bottom:clamp(30px,5vw,64px);border-right:1px solid var(--line)}
+.hero h1{font-size:clamp(84px,15vw,220px)}
+.hero h1 .hueca{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 .r{color:var(--rojo)}
+.hero p{color:var(--soft);font-size:18px;max-width:40ch;margin:22px 0 24px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.fig{position:relative;height:clamp(240px,30vw,380px)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.pesa{animation:sube 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes sube{0%,100%{transform:translateY(10px) rotate(-18deg)}50%{transform:translateY(-14px) rotate(-18deg)}}
-.lineas path{animation:raya 2.6s ease-in-out infinite}
-@keyframes raya{0%,100%{opacity:.2}50%{opacity:.9}}
-@media(prefers-reduced-motion:reduce){.pesa{animation:none;transform:rotate(-18deg)}.lineas path{animation:none}html{scroll-behavior:auto}}
-.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.plan{border:2px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:6px;position:relative;transition:transform .2s}
-.plan:hover{transform:translateY(-4px)}
-.plan.top{border:3px solid var(--co)}
-.plan .tag{position:absolute;top:-14px;left:22px;background:var(--rosa);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
-.plan .p{font-family:Anton,sans-serif;font-size:48px;color:var(--co);line-height:1;white-space:nowrap;margin:8px 0}
-.plan .p small{font-family:Inter,sans-serif;font-size:15px;color:var(--soft)}
-.plan ul{list-style:none;padding:0;margin:6px 0 16px;flex:1}
-.plan li{padding:6px 0 6px 26px;position:relative;font-size:15px}
-.plan li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:3px solid var(--rosa);border-bottom:3px solid var(--rosa);transform:rotate(-45deg)}
-.plan .btn{align-self:flex-start}
-.nota{color:var(--soft);font-size:14px;margin-top:14px}
-.clases{background:var(--gris)}
-.dias{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.dias button{min-height:44px;min-width:56px;padding:0 14px;border-radius:12px;border:2px solid var(--co);background:#fff;color:var(--co);font:inherit;font-weight:800;cursor:pointer}
-.dias button[aria-selected=true]{background:var(--co);color:#fff}
-.sched{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 18px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px}
-.sched .h{font-family:Anton,sans-serif;font-size:30px;color:var(--co);white-space:nowrap}
-.sched b{font-size:18px}
-.sched small{display:block;color:var(--soft)}
-.sched .lug{font-size:14px;font-weight:600;color:var(--rosa);white-space:nowrap}
-.gratis{background:var(--rosa);color:#fff}
-.gratis .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
-.gratis p{color:#ffe3ea}
-.form{background:#fff;color:var(--ink);border-radius:20px;padding:24px}
-.form label{display:block;font-weight:600;font-size:15px;margin:10px 0 6px}
-.form input,.form select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-.form .btn{width:100%;margin-top:16px}
-.vis .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.vis article{border-left:6px solid var(--co);padding:6px 0 6px 18px}
-.vis h3{margin-bottom:8px}
-footer{background:var(--ink);color:#c9cbe0;text-align:center;font-size:14px;padding:22px 16px}
-@media(max-width:900px){.hero .in,.gratis .in,.vis .grid{grid-template-columns:minmax(0,1fr)}.planes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.sched li{grid-template-columns:auto minmax(0,1fr)}.sched .lug{grid-column:1/-1}.ctas .btn{width:100%}}
+.calc{padding:clamp(24px,4vw,48px) max(4vw,16px);background:var(--acero);display:flex;flex-direction:column;gap:16px}
+.calc h3{font-size:34px}
+.calc label{font-weight:600;font-size:14px;color:var(--soft)}
+.rango{display:flex;align-items:center;gap:14px}
+.rango input{flex:1;accent-color:var(--rojo);height:44px}
+.rango output{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:44px;min-width:2ch;text-align:right}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.obj button{min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.obj button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.reco{border-top:1px solid var(--line);padding-top:16px}
+.reco .plan{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(44px,5vw,64px);line-height:.9;text-transform:uppercase}
+.reco .plan span{color:var(--rojo)}
+.reco p{color:var(--soft);margin:8px 0 14px;font-size:15px}
+.cinta{overflow:hidden;background:var(--rojo);padding:12px 0;border-bottom:1px solid var(--line)}
+.cinta div{display:flex;gap:40px;width:max-content;animation:corre 22s linear infinite;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:30px;text-transform:uppercase;color:#fff}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.cinta div{animation:none}html{scroll-behavior:auto}}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cifras div{padding:26px max(2vw,16px);border-right:1px solid var(--line);color:var(--soft);font-size:14px}
+.cifras div:last-child{border-right:0}
+.cifras b{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:56px;line-height:1;color:var(--ink)}
+.sec{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px);border-bottom:1px solid var(--line)}
+.tabla{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;font-size:14px}
+th{background:var(--acero);font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:22px;text-transform:uppercase}
+td.h{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:26px;white-space:nowrap;color:var(--rojo);width:90px}
+td b{display:block;font-weight:800}
+td small{color:var(--soft)}
+td.hoy,th.hoy{background:#2a1214}
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.comp article{padding:28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.comp article:last-child{border-right:0}
+.comp article.top{background:var(--ink);color:var(--bg)}
+.comp article.top li::before{color:var(--rojo)}
+.comp .p{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:64px;line-height:1}
+.comp .p small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;opacity:.7}
+.comp ul{list-style:none;padding:0;margin:0 0 14px;flex:1}
+.comp li{padding:6px 0;border-bottom:1px solid #8883;font-size:15px}
+.comp li::before{content:"+ ";font-weight:800;color:var(--rojo)}
+.nota{color:var(--soft);font-size:13px;margin-top:14px}
+.gratis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.gratis p{color:var(--soft);font-size:18px;max-width:40ch}
+form{display:grid;gap:10px}
+form label{font-weight:600;font-size:14px;color:var(--soft)}
+form input,form select{font:inherit;font-size:16px;min-height:52px;padding:10px 14px;border:1px solid var(--line);background:var(--acero);color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:28px;padding-bottom:28px;color:var(--soft);font-size:14px}
+@media(max-width:900px){.hero,.gratis{grid-template-columns:minmax(0,1fr)}.hero .t{border-right:0;border-bottom:1px solid var(--line)}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.cifras div:nth-child(2){border-right:0}.cifras div:nth-child(-n+2){border-bottom:1px solid var(--line)}.comp{grid-template-columns:minmax(0,1fr)}.comp article{border-right:0;border-bottom:1px solid var(--line)}.nav nav{display:none}}
 </style>
 </head>
 <body>
 <div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20gimnasio%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
-<header class="band hero">
-  <div class="top"><span class="marca">FUERZA <span>NORTE</span></span><a class="btn out" href="#gratis">Clase gratis</a></div>
-  <div class="in">
-    <div>
-      <h1>Entrena cerca de casa, sin pretextos</h1>
-      <p class="sub">Pesas, cardio y clases grupales todo el día. Inscripción gratis este mes y tu primera clase sin costo.</p>
-      <div class="ctas"><a class="btn" href="#planes">Ver planes</a><a class="btn out" href="#clases">Horario de clases</a></div>
-    </div>
-    <div class="fig" aria-hidden="true">
-      <svg viewBox="0 0 420 360" preserveAspectRatio="xMidYMid meet">
-        <circle cx="210" cy="180" r="150" fill="#fff" opacity=".08"/>
-        <g class="lineas" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M60 270h60"/><path d="M40 300h90" style="animation-delay:.3s"/><path d="M300 80h70" style="animation-delay:.6s"/></g>
-        <g class="pesa">
-          <rect x="70" y="170" width="280" height="20" rx="10" fill="#d6d9e8"/>
-          <rect x="70" y="170" width="280" height="6" rx="3" fill="#fff" opacity=".6"/>
-          <rect x="88" y="110" width="34" height="140" rx="10" fill="#ff3d6e"/>
-          <rect x="124" y="126" width="22" height="108" rx="8" fill="#0d0f1a"/>
-          <rect x="298" y="110" width="34" height="140" rx="10" fill="#ff3d6e"/>
-          <rect x="274" y="126" width="22" height="108" rx="8" fill="#0d0f1a"/>
-          <rect x="92" y="114" width="8" height="132" rx="4" fill="#fff" opacity=".3"/>
-          <rect x="302" y="114" width="8" height="132" rx="4" fill="#fff" opacity=".3"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-</header>
+<header class="nav pad"><span class="marca">FUERZA <b>NORTE</b></span><nav><a href="#plan">Tu plan</a><a href="#clases">Clases</a><a href="#membresias">Membresías</a></nav><a class="btn" href="#gratis">Clase gratis</a></header>
 <main>
-<section class="band" id="planes">
-  <h2>Planes</h2>
-  <div class="planes">
-    <article class="plan"><h3>Visita</h3><span class="p">$40 <small>por día</small></span><ul><li>Acceso a pesas y cardio</li><li>Una clase grupal</li></ul><a class="btn" href="#gratis">Quiero ir</a></article>
-    <article class="plan top"><span class="tag">El más elegido</span><h3>Mensual</h3><span class="p">$450 <small>al mes</small></span><ul><li>Acceso ilimitado</li><li>Todas las clases grupales</li><li>Rutina hecha por un coach</li></ul><a class="btn" href="#gratis">Inscribirme</a></article>
-    <article class="plan"><h3>Trimestre</h3><span class="p">$1,200 <small>3 meses</small></span><ul><li>Todo lo del mensual</li><li>Ahorras $150</li><li>Medición de avance cada mes</li></ul><a class="btn" href="#gratis">Inscribirme</a></article>
+<section class="hero">
+  <div class="t pad">
+    <h1>Fuerza<br><span class="hueca">sin</span> <span class="r">pretextos</span></h1>
+    <p>Pesas, cardio y clases todo el día en Ecatepec. Inscripción gratis este mes.</p>
+    <div class="ctas"><a class="btn" href="#gratis">Primera clase gratis</a><a class="btn out" href="#clases">Ver clases</a></div>
+  </div>
+  <div class="calc" id="plan">
+    <h3>Calcula tu plan</h3>
+    <label for="dias">¿Cuántos días a la semana vas a entrenar?</label>
+    <div class="rango"><input type="range" id="dias" min="1" max="6" value="4"><output id="dias-o">4</output></div>
+    <label>Tu objetivo</label>
+    <div class="obj" id="obj"></div>
+    <div class="reco" aria-live="polite"><div class="plan" id="r-plan"></div><p id="r-txt"></p><a class="btn" href="#gratis">Quiero este plan</a></div>
+  </div>
+</section>
+<div class="cinta" aria-hidden="true"><div><span>Funcional</span><span>✦</span><span>Spinning</span><span>✦</span><span>Box</span><span>✦</span><span>Zumba</span><span>✦</span><span>Pesas</span><span>✦</span><span>Funcional</span><span>✦</span><span>Spinning</span><span>✦</span><span>Box</span><span>✦</span><span>Zumba</span><span>✦</span><span>Pesas</span><span>✦</span></div></div>
+<div class="cifras pad" style="padding-left:0;padding-right:0">
+  <div><b>16 h</b>abierto entre semana</div><div><b>25</b>clases a la semana</div><div><b>4</b>coaches certificados</div><div><b>$15</b>al día en plan mensual</div>
+</div>
+
+<section class="sec pad" id="clases">
+  <h2>Clases de la semana</h2>
+  <div class="tabla"><table id="tabla"></table></div>
+  <p class="nota">Horario de ejemplo para esta demostración. Hoy está resaltado.</p>
+</section>
+
+<section class="sec pad" id="membresias">
+  <h2>Membresías</h2>
+  <div class="comp">
+    <article><h3>Visita</h3><span class="p">$40 <small>/ día</small></span><ul><li>Pesas y cardio</li><li>Una clase grupal</li></ul><a class="btn out" href="#gratis">Ir hoy</a></article>
+    <article class="top"><h3>Mensual</h3><span class="p">$450 <small>/ mes</small></span><ul><li>Acceso ilimitado</li><li>Todas las clases</li><li>Rutina con coach</li></ul><a class="btn" href="#gratis">Inscribirme</a></article>
+    <article><h3>Trimestre</h3><span class="p">$1,200 <small>/ 3 meses</small></span><ul><li>Todo lo del mensual</li><li>Ahorras $150</li><li>Medición mensual</li></ul><a class="btn out" href="#gratis">Inscribirme</a></article>
   </div>
   <p class="nota">Precios de ejemplo para esta demostración.</p>
 </section>
-<section class="band clases" id="clases">
-  <h2>Horario de clases</h2>
-  <div class="dias" role="tablist" id="dias"></div>
-  <ul class="sched" id="sched"></ul>
-</section>
-<section class="band gratis" id="gratis">
-  <div class="in">
-    <div><h2>Tu primera clase es gratis</h2><p>Déjanos tus datos y te confirmamos por WhatsApp el día y la hora. Solo trae ropa cómoda y agua.</p></div>
-    <form class="form" id="f">
+
+<section class="sec pad" id="gratis">
+  <div class="gratis">
+    <div><h2>Tu primera clase va por nuestra cuenta</h2><p>Déjanos tus datos y te confirmamos por WhatsApp. Trae ropa cómoda y agua. Av. de ejemplo 88, Ecatepec.</p></div>
+    <form id="f">
       <label for="g-n">Nombre</label><input id="g-n" required autocomplete="name">
-      <label for="g-c">Clase que te interesa</label><select id="g-c"><option>Funcional</option><option>Spinning</option><option>Zumba</option><option>Box</option><option>Pesas con coach</option></select>
-      <label for="g-h">Horario</label><select id="g-h"><option>Mañana</option><option>Tarde</option><option>Noche</option></select>
+      <label for="g-c">Clase</label><select id="g-c"><option>Funcional</option><option>Spinning</option><option>Box</option><option>Zumba</option><option>Pesas con coach</option></select>
       <button class="btn wa" type="submit">Pedir clase gratis</button>
     </form>
   </div>
 </section>
-<section class="band vis">
-  <div class="grid">
-    <article><h3>Horario</h3><p>Lunes a viernes 6:00 a 22:00<br>Sábado 7:00 a 15:00</p></article>
-    <article><h3>Dirección</h3><p>Av. de ejemplo 88, Ecatepec, Edo. Méx.</p><a class="btn" href="https://maps.google.com/?q=Ecatepec">Cómo llegar</a></article>
-    <article><h3>Instalaciones</h3><p>Regaderas, lockers, área de pesas libre y salón de clases.</p></article>
-  </div>
-</section>
 </main>
-<footer>Gimnasio Fuerza Norte es un negocio ficticio. Demo hecha por Ehecatepetl Digital.</footer>
+<footer class="pad"><span>Gimnasio Fuerza Norte es un negocio ficticio. Demo hecha por Ehecatepetl Digital.</span><span>Lun a vie 6:00 a 22:00 · Sáb 7:00 a 15:00</span></footer>
 <script>
 {
-  const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-  const base = [['7:00', 'Funcional', 'Coach Ana', 'Salón 1'], ['9:00', 'Zumba', 'Coach Karla', 'Salón 1'], ['18:00', 'Spinning', 'Coach Luis', 'Salón 2'], ['19:00', 'Box', 'Coach Beto', 'Ring'], ['20:00', 'Funcional', 'Coach Ana', 'Salón 1']];
-  const alt = [['7:00', 'Spinning', 'Coach Luis', 'Salón 2'], ['9:00', 'Yoga', 'Coach Mar', 'Salón 1'], ['18:00', 'Zumba', 'Coach Karla', 'Salón 1'], ['19:00', 'Pesas con coach', 'Coach Beto', 'Área libre'], ['20:00', 'Box', 'Coach Beto', 'Ring']];
-  const sab = [['8:00', 'Funcional', 'Coach Ana', 'Salón 1'], ['10:00', 'Zumba fiesta', 'Coach Karla', 'Salón 1']];
-  const horario = { Lun: base, Mar: alt, Mié: base, Jue: alt, Vie: base, Sáb: sab };
-  const hoy = new Date().getDay();
-  let sel = dias[hoy >= 1 && hoy <= 6 ? hoy - 1 : 0];
   const $ = (id) => document.getElementById(id);
-  const render = () => {
-    $('dias').innerHTML = dias.map((d) => `<button type="button" role="tab" aria-selected="${d === sel}" data-d="${d}">${d}</button>`).join('');
-    $('sched').innerHTML = horario[sel].map(([h, c, k, l]) => `<li><span class="h">${h}</span><div><b>${c}</b><small>${k}</small></div><span class="lug">${l}</span></li>`).join('');
+  const objs = ['Bajar de peso', 'Ganar músculo', 'Sentirme mejor'];
+  let o = 0;
+  const reco = () => {
+    const d = Number($('dias').value);
+    $('dias-o').textContent = d;
+    $('obj').innerHTML = objs.map((x, i) => `<button type="button" aria-pressed="${o === i}" data-i="${i}">${x}</button>`).join('');
+    let plan, txt;
+    if (d <= 1) { plan = 'Visita <span>$40</span>'; txt = 'Si vienes un día a la semana, te conviene pagar por visita.'; }
+    else if (d <= 3) { plan = 'Mensual <span>$450</span>'; txt = `Con ${d} días ya te sale más barato el mensual: unos $${Math.round(450 / (d * 4.3))} por visita.`; }
+    else { plan = 'Trimestre <span>$1,200</span>'; txt = `Con ${d} días a la semana, el trimestre te deja cada visita en unos $${Math.round(1200 / (d * 13))}.`; }
+    const extra = ['Te recomendamos Funcional y Spinning.', 'Te recomendamos Pesas con coach y Box.', 'Te recomendamos Zumba y Funcional.'][o];
+    $('r-plan').innerHTML = plan;
+    $('r-txt').textContent = `${txt} ${extra}`;
   };
-  $('dias').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { sel = b.dataset.d; render(); } });
-  render();
+  $('dias').addEventListener('input', reco);
+  $('obj').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { o = Number(b.dataset.i); reco(); } });
+  reco();
+  const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const horas = ['7:00', '9:00', '18:00', '19:00', '20:00'];
+  const A = [['Funcional', 'Ana'], ['Zumba', 'Karla'], ['Spinning', 'Luis'], ['Box', 'Beto'], ['Funcional', 'Ana']];
+  const B = [['Spinning', 'Luis'], ['Yoga', 'Mar'], ['Zumba', 'Karla'], ['Pesas', 'Beto'], ['Box', 'Beto']];
+  const S = [['Funcional', 'Ana'], ['Zumba', 'Karla'], null, null, null];
+  const cols = [A, B, A, B, A, S];
+  const hoy = new Date().getDay() - 1;
+  $('tabla').innerHTML = `<thead><tr><th></th>${dias.map((d, i) => `<th class="${i === hoy ? 'hoy' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${horas.map((h, r) => `<tr><td class="h">${h}</td>${cols.map((c, i) => `<td class="${i === hoy ? 'hoy' : ''}">${c[r] ? `<b>${c[r][0]}</b><small>Coach ${c[r][1]}</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>`;
   $('f').addEventListener('submit', (e) => {
     e.preventDefault();
-    const v = (id) => $(id).value;
-    const msg = `Hola, vi la demo de gimnasio y quiero una página así.\n(Ejemplo) Clase gratis para: ${v('g-n')}\nClase: ${v('g-c')}\nHorario: ${v('g-h')}`;
+    const msg = `Hola, vi la demo de gimnasio y quiero una página así.\n(Ejemplo) Clase gratis para: ${$('g-n').value}\nClase: ${$('g-c').value}`;
     const a = document.createElement('a');
     a.href = 'https://wa.me/525532627476?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();

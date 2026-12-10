@@ -113,10 +113,13 @@ export const paleta = 'grana';
 
 // Demos por giro (archivos en public/demos/). Son negocios ficticios.
 export const demos = [
-  { g: 'Estética', n: 'Estética Magnolia', d: 'Servicios con precios y citas por WhatsApp.', url: 'demos/estetica/', c: ['#4a1f4a', '#f3cfd2', '#c49a3a'] },
-  { g: 'Consultorio dental', n: 'Clínica Dental Nube', d: 'Tratamientos, urgencias y formulario de cita.', url: 'demos/dental/', c: ['#0d3b66', '#c9f2e7', '#ff6b5b'] },
-  { g: 'Taquería', n: 'Taquería La Lumbre', d: 'Menú donde el cliente arma su pedido y lo manda.', url: 'demos/taqueria/', c: ['#c8102e', '#ffd23f', '#2a9d4b'] },
-  { g: 'Ferretería y tlapalería', n: 'Tlapalería El Martillo', d: 'Buscador de productos con botón "¿Lo tienen?".', url: 'demos/ferreteria/', c: ['#ffcc00', '#111111', '#1d4ed8'] },
-  { g: 'Gimnasio', n: 'Gimnasio Fuerza Norte', d: 'Planes, horario de clases y clase gratis.', url: 'demos/gimnasio/', c: ['#1f3bff', '#ffffff', '#ff3d6e'] },
-  { g: 'Escuela', n: 'Colegio Ameyalli', d: 'Niveles con cuotas, requisitos y recorridos.', url: 'demos/escuela/', c: ['#2f80ed', '#ffc83d', '#e63946'] },
+  { g: 'Estética', n: 'Estética Magnolia', d: 'Estilo revista de moda, con carta de precios y reservación en 3 pasos.', url: '/demos/estetica/index.html', c: ['#111111', '#f4d4d0', '#b3122e'] },
+  { g: 'Consultorio dental', n: 'Clínica Dental Nube', d: 'Tratamientos, urgencias y formulario de cita.', url: '/demos/dental/index.html', c: ['#0d3b66', '#c9f2e7', '#ff6b5b'] },
+  { g: 'Farmacia', n: 'Farmacia Cerquita', d: 'Buscador tipo app, pedido a domicilio con receta y turno del consultorio.', url: '/demos/farmacia/index.html', c: ['#00a650', '#ffffff', '#1565c0'] },
+  { g: 'Taquería', n: 'Taquería La Lumbre', d: 'Menú donde el cliente arma su pedido y lo manda.', url: '/demos/taqueria/index.html', c: ['#c8102e', '#ffd23f', '#2a9d4b'] },
+  { g: 'Ferretería y tlapalería', n: 'Ferretería El Martillo', d: 'Estilo industrial de catálogo, con buscador y cotizador por WhatsApp.', url: '/demos/ferreteria/index.html', c: ['#24282c', '#efeeea', '#f26a1b'] },
+  { g: 'Gimnasio', n: 'Gimnasio Fuerza Norte', d: 'Oscuro y de alto impacto, con calculadora de plan y tabla de clases.', url: '/demos/gimnasio/index.html', c: ['#0d0d0f', '#f4f4f5', '#ff2e2e'] },
+  { g: 'Tatuajes y piercing', n: 'Tinta del Cerro', d: 'Hoja de flash, cotizador por tamaño y zona, y lista de piercings.', url: '/demos/tatuajes/index.html', c: ['#141210', '#ece4d4', '#c8241b'] },
+  { g: 'Despacho jurídico', n: 'Montes Arriaga Abogados', d: 'Sobrio, tipo membrete, con asistente que orienta la primera consulta.', url: '/demos/juridico/index.html', c: ['#ffffff', '#121212', '#9a7b3c'] },
+  { g: 'Escuela', n: 'Colegio Ameyalli', d: 'Niveles con cuotas, requisitos y recorridos.', url: '/demos/escuela/index.html', c: ['#2f80ed', '#ffc83d', '#e63946'] },
 ];

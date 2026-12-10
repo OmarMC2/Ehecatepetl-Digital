@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinta del Cerro, demo</title>
+<meta name="claude:search" content="Página de demostración para un estudio de tatuajes y perforaciones con estilo de hoja de flash: título en letra gótica, cuadrícula de diseños tradicionales dibujados en línea negra y rojo, cotizador que calcula un rango de precio según diseño, tamaño y zona, lista de precios de piercings, cuidados y requisitos. Papel hueso, negro y rojo.">
+<meta name="description" content="Demo de página web para estudio de tatuajes y piercings: diseños, cotizador, precios y cuidados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE urbano y con oficio: estudio de tatuaje con respeto por lo tradicional
+   IDEA la hoja de flash pegada en la pared del estudio: diseños numerados, línea negra y rojo
+   PICTURE la cuadrícula de flash dibujada (rosa, daga, golondrina, corazón, serpiente, calavera), que además es el selector del cotizador
+   COLOUR papel hueso #ece4d4, tinta negra #141210, rojo tradicional #c8241b, amarillo viejo #e0a526 en detalles
+   TYPE UnifrakturMaguntia para títulos + IBM Plex Sans Condensed
+   LAYOUT encabezado tipo letrero, flash a la izquierda y cotizador fijo a la derecha; secciones con marcos dobles */
+:root{color-scheme:light;--bg:#ece4d4;--ink:#141210;--soft:#4d463d;--rojo:#c8241b;--oro:#e0a526;--papel:#f6f0e4;--wa:#1faa59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:UnifrakturMaguntia,Georgia,serif;font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(56px,9vw,120px)}
+h2{font-size:clamp(40px,5vw,64px);margin-bottom:18px}
+h3{font-weight:700;font-size:20px;margin:0}
+p{margin:0 0 12px}
+.demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#ff9f1c;font-weight:700}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.w{max-width:1200px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--rojo);color:#fff}
+.btn.r{background:var(--rojo);color:#fff}
+.btn.r:hover{background:var(--ink)}
+.btn.wa{background:var(--wa);color:#fff}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.letrero{background:var(--ink);color:var(--bg);text-align:center;padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(30px,5vw,60px);border-bottom:6px double var(--rojo)}
+.letrero p{max-width:52ch;margin:16px auto 22px;color:#cfc6b4;font-size:18px}
+.letrero .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.letrero .btn{background:var(--bg);color:var(--ink)}
+.letrero .btn.r{background:var(--rojo);color:#fff}
+.estrellas{color:var(--oro);letter-spacing:.4em;font-size:18px}
+.aviso{background:var(--oro);color:var(--ink);text-align:center;font-weight:700;padding:10px 16px;font-size:15px}
+.flash{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.hoja{background:var(--papel);border:2px solid var(--ink);outline:2px solid var(--ink);outline-offset:5px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dis{position:relative;background:none;border:1px dashed #b9ad97;aspect-ratio:1/1;cursor:pointer;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;color:var(--ink);transition:transform .2s}
+.dis:hover{transform:rotate(-2deg) scale(1.03)}
+.dis[aria-pressed=true]{border:3px solid var(--rojo);background:#fff7}
+.dis svg{width:78%;height:78%}
+.dis span{font-weight:700;font-size:14px}
+.dis i{position:absolute;top:6px;left:8px;font-style:normal;font-size:12px;color:var(--soft)}
+.coti{position:sticky;top:16px;background:var(--ink);color:var(--bg);padding:22px;border:2px solid var(--ink);outline:2px solid var(--rojo);outline-offset:4px}
+.coti h3{font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:38px;margin-bottom:6px}
+.coti label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px;color:#cfc6b4}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{min-height:44px;padding:0 14px;background:transparent;color:var(--bg);border:1px solid #5a5248;font:inherit;font-size:15px;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.precio{border-top:1px dashed #5a5248;margin-top:16px;padding-top:14px}
+.precio b{display:block;font-size:34px;line-height:1.05}
+.precio small{color:#cfc6b4}
+.coti .btn{width:100%;margin-top:14px}
+.nota{font-size:14px;color:var(--soft)}
+.marco{border:2px solid var(--ink);outline:2px solid var(--ink);outline-offset:5px;background:var(--papel);padding:24px}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-bottom:clamp(36px,5vw,64px)}
+.pl{width:100%;border-collapse:collapse}
+.pl td{padding:9px 0;border-bottom:1px dashed #b9ad97}
+.pl td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+details{border-bottom:1px dashed #b9ad97;padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+details p{color:var(--soft)}
+.req{background:var(--rojo);color:#fff;padding-top:28px;padding-bottom:28px}
+.req .w{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between}
+.req ul{margin:0;padding-left:20px}
+footer{background:var(--ink);color:#cfc6b4;font-size:14px;text-align:center;padding:22px 16px}
+@media(max-width:960px){.flash,.dos{grid-template-columns:minmax(0,1fr)}.coti{position:static}}
+@media(max-width:520px){.hoja{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}}
+</style>
+</head>
+<body>
+<div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20tatuajes%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
+<header class="letrero pad">
+  <div class="estrellas" aria-hidden="true">✦ ✦ ✦</div>
+  <h1>Tinta del Cerro</h1>
+  <p>Tatuajes y perforaciones en Ecatepec. Diseño propio, material estéril de un solo uso y cotización al momento.</p>
+  <div class="ctas"><a class="btn r" href="#flash">Cotiza tu tatuaje</a><a class="btn" href="#piercing">Precios de piercing</a></div>
+</header>
+<div class="aviso">Solo mayores de 18 años. Menores, únicamente piercing en oreja con mamá, papá o tutor presente.</div>
+<main>
+<section class="flash pad w" id="flash">
+  <div>
+    <h2>Escoge un diseño</h2>
+    <div class="hoja" id="hoja"></div>
+    <p class="nota" style="margin-top:16px">Hoja de diseños de ejemplo. También tatuamos tu propia idea: mándanos la referencia y la adaptamos.</p>
+  </div>
+  <aside class="coti" aria-live="polite">
+    <h3>Cotizador</h3>
+    <p style="color:#cfc6b4;font-size:15px;margin:0">Diseño: <b id="c-dis" style="color:var(--bg)"></b></p>
+    <label>Tamaño</label><div class="opts" id="tam"></div>
+    <label>Color</label><div class="opts" id="col"></div>
+    <label>Zona</label><div class="opts" id="zona"></div>
+    <div class="precio"><small>Precio estimado</small><b id="rango"></b><small id="ses"></small></div>
+    <button class="btn r" id="enviar" type="button">Apartar cita por WhatsApp</button>
+    <p style="color:#cfc6b4;font-size:13px;margin:10px 0 0">El precio final se confirma al ver el diseño. Anticipo de $300 para apartar.</p>
+  </aside>
+</section>
+
+<section class="dos pad w">
+  <div class="marco" id="piercing">
+    <h2>Piercing</h2>
+    <table class="pl">
+      <tr><td>Lóbulo, par</td><td>$250</td></tr><tr><td>Hélix</td><td>$300</td></tr><tr><td>Tragus o daith</td><td>$350</td></tr>
+      <tr><td>Nariz (aleta o septum)</td><td>$350</td></tr><tr><td>Ceja</td><td>$300</td></tr><tr><td>Labio (labret o medusa)</td><td>$350</td></tr>
+      <tr><td>Lengua</td><td>$400</td></tr><tr><td>Ombligo</td><td>$400</td></tr>
+    </table>
+    <p class="nota" style="margin-top:12px">Incluye joya de titanio de grado implante. Precios de ejemplo para esta demostración.</p>
+  </div>
+  <div class="marco">
+    <h2>Cuidados</h2>
+    <details><summary>Las primeras 24 horas</summary><p>Deja el plástico o la película el tiempo que te indique tu tatuador. Lava con agua tibia y jabón neutro, sin tallar.</p></details>
+    <details><summary>Durante la cicatrización</summary><p>Aplica una capa delgada de la crema recomendada 2 o 3 veces al día. No rasques ni quites las costras.</p></details>
+    <details><summary>Qué evitar</summary><p>Sol directo, albercas, mar y vapor durante 3 semanas. Ropa que roce la zona.</p></details>
+    <details><summary>Cuidado del piercing</summary><p>Limpia con solución salina dos veces al día y no gires la joya. Cambio de joya hasta que sane por completo.</p></details>
+    <details><summary>Retoque</summary><p>El primer retoque es gratis dentro de los 2 meses siguientes.</p></details>
+  </div>
+</section>
+<section class="req pad">
+  <div class="w">
+    <div><h3 style="font-size:24px">Para tu cita trae</h3></div>
+    <ul><li>Identificación oficial</li><li>Haber comido bien y sin alcohol 24 horas antes</li><li>Ropa que deje libre la zona</li></ul>
+    <div><b>Martes a domingo, 12:00 a 21:00</b><br>Calle de ejemplo 9, Ecatepec, Edo. Méx.</div>
+  </div>
+</section>
+</main>
+<footer>Tinta del Cerro es un estudio ficticio. Demo hecha por Ehecatepetl Digital.</footer>
+<script>
+{
+  const R = '#c8241b', K = '#141210', O = '#e0a526';
+  const D = [
+    { n: 'Rosa', b: 900, s: `<path d="M50 30c-10-12-30-4-24 12 4 12 18 14 24 8 6 6 20 4 24-8 6-16-14-24-24-12z" fill="${R}" stroke="${K}" stroke-width="3"/><path d="M40 36c6-4 14-4 20 0M44 44c4 2 8 2 12 0" fill="none" stroke="${K}" stroke-width="2.5"/><path d="M50 56v32M50 70c-8-6-16-4-20 2 8 2 14 2 20-2zM50 78c8-6 16-4 20 2-8 2-14 2-20-2z" fill="#2e7d32" stroke="${K}" stroke-width="2.5"/>` },
+    { n: 'Daga', b: 800, s: `<path d="M50 8l7 52H43z" fill="#ddd" stroke="${K}" stroke-width="3"/><path d="M50 8v52" stroke="${K}" stroke-width="1.5"/><rect x="34" y="60" width="32" height="7" fill="${O}" stroke="${K}" stroke-width="3"/><rect x="46" y="67" width="8" height="18" fill="${K}"/><circle cx="50" cy="90" r="5" fill="${R}" stroke="${K}" stroke-width="3"/><path d="M60 30c10 4 14 14 8 22-4-6-10-8-14-8" fill="${R}" stroke="${K}" stroke-width="2.5"/>` },
+    { n: 'Golondrina', b: 900, s: `<path d="M18 52c14-2 24-10 32-22 4 10 4 18 0 26 10-4 22-4 32 4-14 2-22 8-30 16-6 6-18 8-26 2 6-2 10-6 12-10-8 2-14-2-20-16z" fill="#1e4fa0" stroke="${K}" stroke-width="3"/><path d="M50 56c4 8 2 14-4 20" fill="${R}" stroke="${K}" stroke-width="2.5"/><circle cx="46" cy="40" r="2.5" fill="${K}"/>` },
+    { n: 'Sagrado corazón', b: 1100, s: `<path d="M50 84C24 66 18 52 22 40c4-12 20-14 28-2 8-12 24-10 28 2 4 12-2 26-28 44z" fill="${R}" stroke="${K}" stroke-width="3"/><path d="M44 30c-2-8 2-14 6-18 4 4 8 10 6 18" fill="${O}" stroke="${K}" stroke-width="2.5"/><path d="M28 50h44" stroke="${K}" stroke-width="2.5"/><path d="M50 22v-12M44 16h12" stroke="${K}" stroke-width="2.5"/>` },
+    { n: 'Serpiente', b: 1200, s: `<path d="M22 80c0-14 14-16 26-14s26 0 26-12-12-14-24-12-24-2-22-14 14-14 22-12" fill="none" stroke="#2e7d32" stroke-width="10" stroke-linecap="round"/><path d="M22 80c0-14 14-16 26-14s26 0 26-12-12-14-24-12-24-2-22-14 14-14 22-12" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="2 6"/><circle cx="52" cy="14" r="7" fill="#2e7d32" stroke="${K}" stroke-width="3"/><path d="M58 14h8l3-3M66 14l3 3" stroke="${R}" stroke-width="2"/>` },
+    { n: 'Calavera', b: 1000, s: `<path d="M50 16c-18 0-28 12-28 28 0 10 6 16 10 18v12h36V62c4-2 10-8 10-18 0-16-10-28-28-28z" fill="#f6f0e4" stroke="${K}" stroke-width="3"/><circle cx="40" cy="44" r="7" fill="${K}"/><circle cx="60" cy="44" r="7" fill="${K}"/><path d="M50 52l-4 8h8z" fill="${K}"/><path d="M40 74v-8M46 74v-8M54 74v-8M60 74v-8" stroke="${K}" stroke-width="2.5"/><path d="M28 30c8-12 22-14 34-10" fill="none" stroke="${R}" stroke-width="4" stroke-linecap="round"/>` },
+  ];
+  const tam = [['Chico, 5 cm', 1], ['Mediano, 10 cm', 1.8], ['Grande, 15 cm', 2.8]];
+  const col = [['Negro y gris', 1], ['A color', 1.3]];
+  const zona = [['Brazo', 1], ['Pierna', 1], ['Espalda', 1.1], ['Costillas', 1.25], ['Mano o cuello', 1.2]];
+  const st = { d: 0, t: 1, c: 1, z: 0 };
+  const $ = (id) => document.getElementById(id);
+  const m = (x) => '$' + (Math.round(x / 50) * 50).toLocaleString('es-MX');
+  const opts = (el, arr, k) => { $(el).innerHTML = arr.map((x, i) => `<button type="button" aria-pressed="${st[k] === i}" data-k="${k}" data-i="${i}">${x[0]}</button>`).join(''); };
+  const draw = () => {
+    $('hoja').innerHTML = D.map((x, i) => `<button class="dis" type="button" aria-pressed="${st.d === i}" data-k="d" data-i="${i}"><i>${i + 1}</i><svg viewBox="0 0 100 100" aria-hidden="true">${x.s}</svg><span>${x.n}</span></button>`).join('');
+    opts('tam', tam, 't'); opts('col', col, 'c'); opts('zona', zona, 'z');
+    const base = D[st.d].b * tam[st.t][1] * col[st.c][1] * zona[st.z][1];
+    $('c-dis').textContent = D[st.d].n;
+    $('rango').textContent = `${m(base)} a ${m(base * 1.25)}`;
+    $('ses').textContent = st.t === 2 ? 'Aproximadamente 3 a 4 horas, en una sesión.' : st.t === 1 ? 'Aproximadamente 2 horas.' : 'Aproximadamente 1 hora.';
+  };
+  document.querySelector('.flash').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (!b) return; st[b.dataset.k] = Number(b.dataset.i); draw(); });
+  $('enviar').addEventListener('click', () => {
+    const msg = `Hola, vi la demo de tatuajes y quiero una página así.\n(Ejemplo de cotización) Diseño: ${D[st.d].n}\nTamaño: ${tam[st.t][0]}\nColor: ${col[st.c][0]}\nZona: ${zona[st.z][0]}\nEstimado: ${$('rango').textContent}`;
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/525532627476?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  draw();
+}
+</script>
+</body>
+</html>

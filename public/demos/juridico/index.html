@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montes Arriaga Abogados, demo</title>
+<meta name="claude:search" content="Página de demostración para un despacho jurídico: diseño sobrio tipo membrete con menú lateral fijo, tipografía serif, áreas de práctica, un asistente que pregunta qué necesitas resolver y arma la consulta por WhatsApp, proceso de trabajo y preguntas frecuentes. Blanco, negro y latón.">
+<meta name="description" content="Demo de página web para despacho jurídico: áreas de práctica, primera consulta y contacto por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal y sereno: un despacho que transmite seriedad y discreción
+   IDEA la hoja membretada del despacho: márgenes amplios, filetes finos, sello
+   PICTURE sin ilustración: la tipografía grande y el asistente de consulta son la imagen
+   COLOUR blanco, tinta casi negra, latón #9a7b3c en filetes y detalles
+   TYPE Cormorant Garamond + Inter
+   LAYOUT columna lateral fija con nombre y menú; contenido a la derecha en una sola columna ancha; en celular el menú pasa arriba */
+:root{color-scheme:light;--bg:#fff;--ink:#121212;--soft:#5b5b5b;--laton:#9a7b3c;--line:#e4e0d8;--panel:#f6f5f2;--wa:#1faa59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,5.6vw,72px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:22px}
+h3{font-size:26px;font-weight:600}
+p{margin:0 0 14px}
+.demo{background:#1a0710;color:#fbeef2;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#ff9f1c;font-weight:600}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:44px 34px;display:flex;flex-direction:column;gap:28px}
+.sello{width:64px;height:64px}
+.nombre{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1}
+.nombre small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--soft);margin-top:8px;letter-spacing:.02em}
+aside nav{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:18px}
+aside nav a{color:var(--ink);text-decoration:none;padding:9px 0;font-size:15px;border-bottom:1px solid transparent;transition:color .2s,padding .2s}
+aside nav a:hover{color:var(--laton);padding-left:6px}
+.dat{margin-top:auto;font-size:14px;color:var(--soft)}
+.dat b{color:var(--ink);font-weight:600}
+main{padding:0 clamp(20px,6vw,96px)}
+section{padding:clamp(48px,7vw,96px) 0;border-bottom:1px solid var(--line);max-width:880px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--ink);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#333}
+.btn.wa{background:var(--wa)}
+.btn.lin{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.lin:hover{background:var(--ink);color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--laton);outline-offset:3px}
+.hero p.sub{font-size:19px;color:var(--soft);max-width:54ch;margin:22px 0 30px}
+.filete{width:72px;height:2px;background:var(--laton);margin-bottom:28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cifras{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}
+.cifras div{font-size:14px;color:var(--soft)}
+.cifras b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;color:var(--ink);line-height:1}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.area{padding:22px 0;border-top:1px solid var(--line)}
+.area h3{margin-bottom:8px}
+.area p{color:var(--soft);margin:0;font-size:15px}
+.area ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14px}
+.asis{background:var(--panel);padding:30px;border-left:3px solid var(--laton)}
+.asis h3{margin-bottom:6px}
+.paso{margin-top:20px}
+.paso p.q{font-weight:600;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{min-height:44px;padding:0 16px;background:#fff;border:1px solid #cfc9bd;font:inherit;font-size:15px;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.ops button:hover{border-color:var(--ink)}
+.ops button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.res{margin-top:22px;padding-top:18px;border-top:1px solid #ddd6c8;display:none}
+.res.on{display:block}
+.res .area-r{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600}
+.proceso{list-style:none;padding:0;margin:0;counter-reset:p}
+.proceso li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--line)}
+.proceso li::before{counter-increment:p;content:counter(p,upper-roman);font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--laton);line-height:1}
+.proceso b{font-weight:600;display:block}
+.proceso span{color:var(--soft);font-size:15px}
+.equipo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ab{display:flex;gap:18px;align-items:flex-start}
+.ab .ini{flex:none;width:72px;height:72px;border:1px solid var(--laton);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--laton)}
+.ab p{color:var(--soft);font-size:15px;margin:4px 0 0}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details p{color:var(--soft)}
+.contacto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+footer{padding:34px clamp(20px,6vw,96px);font-size:13px;color:var(--soft)}
+@media(max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:22px 20px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 20px}
+  aside nav{flex-direction:row;flex-wrap:wrap;gap:0 18px;border-top:0;padding-top:0;width:100%}
+  .dat{display:none}
+  .sello{width:48px;height:48px}
+}
+@media(max-width:640px){.areas,.equipo,.contacto{grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo">Página de demostración creada por Ehecatepetl Digital. <a href="https://wa.me/525532627476?text=Hola%2C%20vi%20la%20demo%20de%20despacho%20jur%C3%ADdico%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">Quiero una así</a></div>
+<div class="wrap">
+<aside>
+  <svg class="sello" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#9a7b3c" stroke-width="1.5"/><circle cx="32" cy="32" r="25" fill="none" stroke="#9a7b3c" stroke-width=".8"/><path d="M32 16v30M22 22h20M22 22l-6 12h12zM42 22l-6 12h12zM26 46h12" fill="none" stroke="#121212" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <div class="nombre">Montes Arriaga<small>Abogados · Ecatepec</small></div>
+  <nav><a href="#inicio">Inicio</a><a href="#areas">Áreas de práctica</a><a href="#consulta">Primera consulta</a><a href="#como">Cómo trabajamos</a><a href="#equipo">Equipo</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+  <div class="dat"><b>Lunes a viernes</b><br>9:00 a 18:00<br>Sábados con cita</div>
+</aside>
+<main>
+<section class="hero" id="inicio">
+  <div class="filete"></div>
+  <h1>Asesoría legal clara, cerca de usted</h1>
+  <p class="sub">Atendemos asuntos familiares, laborales, civiles y penales en Ecatepec y el Valle de México. Le explicamos su caso en palabras sencillas y le decimos cuánto costará antes de empezar.</p>
+  <div class="ctas"><a class="btn" href="#consulta">Agendar primera consulta</a><a class="btn lin" href="#areas">Ver áreas de práctica</a></div>
+  <div class="cifras"><div><b>Sin costo</b>primera orientación</div><div><b>24 h</b>para responderle</div><div><b>Por escrito</b>honorarios desde el inicio</div></div>
+</section>
+
+<section id="areas">
+  <h2>Áreas de práctica</h2>
+  <div class="areas">
+    <div class="area"><h3>Familiar</h3><p>Divorcios, pensión alimenticia, guarda y custodia, reconocimiento de paternidad.</p></div>
+    <div class="area"><h3>Laboral</h3><p>Despidos injustificados, finiquitos y liquidaciones, demandas ante el Tribunal Laboral.</p></div>
+    <div class="area"><h3>Civil</h3><p>Contratos, arrendamiento, cobro de adeudos, juicios sucesorios y testamentos.</p></div>
+    <div class="area"><h3>Penal</h3><p>Defensa y asesoría a víctimas, denuncias y acompañamiento ante el Ministerio Público.</p></div>
+    <div class="area"><h3>Inmobiliario</h3><p>Escrituración, regularización de predios y revisión de compraventas.</p></div>
+    <div class="area"><h3>Empresas</h3><p>Constitución de sociedades, contratos con clientes y proveedores, cobranza.</p></div>
+  </div>
+</section>
+
+<section id="consulta">
+  <h2>¿Qué necesita resolver?</h2>
+  <div class="asis">
+    <h3>Primera consulta</h3>
+    <p style="color:var(--soft);margin:0">Responda dos preguntas y le preparamos el mensaje para que nos escriba por WhatsApp. Su información es confidencial.</p>
+    <div class="paso"><p class="q">1. Su asunto es sobre…</p><div class="ops" id="op1"></div></div>
+    <div class="paso"><p class="q">2. ¿Qué tan urgente es?</p><div class="ops" id="op2"></div></div>
+    <div class="res" id="res" aria-live="polite">
+      <p style="margin:0;color:var(--soft)">Le atendería nuestra área de</p>
+      <p class="area-r" id="res-a"></p>
+      <p id="res-t" style="color:var(--soft)"></p>
+      <button class="btn wa" id="enviar" type="button">Escribir por WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <h2>Cómo trabajamos</h2>
+  <ol class="proceso">
+    <li><div><b>Escuchamos su caso</b><span>En una primera reunión, en persona o por videollamada, sin costo.</span></div></li>
+    <li><div><b>Le explicamos sus opciones</b><span>Qué puede pasar, cuánto tiempo toma y qué documentos se necesitan.</span></div></li>
+    <li><div><b>Honorarios por escrito</b><span>Firmamos un contrato con el costo total y las formas de pago.</span></div></li>
+    <li><div><b>Le informamos de cada avance</b><span>Recibe actualizaciones por WhatsApp hasta que el asunto concluye.</span></div></li>
+  </ol>
+</section>
+
+<section id="equipo">
+  <h2>Equipo</h2>
+  <div class="equipo">
+    <div class="ab"><span class="ini">LM</span><div><h3>Lic. socio fundador</h3><p>Aquí va el nombre, la cédula profesional y la experiencia de cada abogado. Es la sección que más confianza genera.</p></div></div>
+    <div class="ab"><span class="ini">CA</span><div><h3>Lic. socia</h3><p>Especialidad, años de práctica y los asuntos que atiende con más frecuencia.</p></div></div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuánto cuesta la primera consulta?</summary><p>La primera orientación no tiene costo. Si decide contratar, le damos los honorarios por escrito.</p></details>
+  <details><summary>¿Pueden atenderme por videollamada?</summary><p>Sí. Muchas consultas se resuelven a distancia y solo vamos al despacho para firmar.</p></details>
+  <details><summary>¿Qué documentos debo llevar?</summary><p>Identificación oficial y todo lo relacionado con su asunto: contratos, recibos, notificaciones o actas.</p></details>
+  <details><summary>¿Manejan pagos en parcialidades?</summary><p>Sí, en la mayoría de los asuntos acordamos pagos por etapas del proceso.</p></details>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <div class="contacto">
+    <div><p><b>Dirección</b><br>Av. de ejemplo 500, despacho 3, Ecatepec, Edo. Méx.</p><a class="btn lin" href="https://maps.google.com/?q=Ecatepec">Cómo llegar</a></div>
+    <div><p><b>Horario</b><br>Lunes a viernes de 9:00 a 18:00. Sábados con cita.</p><a class="btn wa" href="#consulta">Agendar por WhatsApp</a></div>
+  </div>
+</section>
+</main>
+</div>
+<footer>Montes Arriaga Abogados es un despacho ficticio. Demo hecha por Ehecatepetl Digital. Aviso de privacidad disponible en la versión real.</footer>
+<script>
+{
+  const temas = [
+    { t: 'Divorcio o pensión', a: 'Derecho familiar' },
+    { t: 'Me despidieron', a: 'Derecho laboral' },
+    { t: 'Renta, contrato o deuda', a: 'Derecho civil' },
+    { t: 'Denuncia o detención', a: 'Derecho penal' },
+    { t: 'Casa, terreno o escrituras', a: 'Derecho inmobiliario' },
+    { t: 'Mi negocio', a: 'Derecho empresarial' },
+  ];
+  const urg = ['Esta semana', 'Este mes', 'Solo quiero orientación'];
+  let s1 = null, s2 = null;
+  const $ = (id) => document.getElementById(id);
+  const pinta = () => {
+    $('op1').innerHTML = temas.map((x, i) => `<button type="button" aria-pressed="${s1 === i}" data-i="${i}">${x.t}</button>`).join('');
+    $('op2').innerHTML = urg.map((x, i) => `<button type="button" aria-pressed="${s2 === i}" data-i="${i}">${x}</button>`).join('');
+    const ok = s1 !== null && s2 !== null;
+    $('res').classList.toggle('on', ok);
+    if (ok) {
+      $('res-a').textContent = temas[s1].a;
+      $('res-t').textContent = s2 === 0 ? 'Por ser urgente, le respondemos hoy mismo dentro del horario de atención.' : 'Le respondemos en menos de 24 horas para agendar su primera consulta.';
+    }
+  };
+  $('op1').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { s1 = Number(b.dataset.i); pinta(); } });
+  $('op2').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { s2 = Number(b.dataset.i); pinta(); } });
+  $('enviar').addEventListener('click', () => {
+    const msg = `Hola, vi la demo de despacho jurídico y quiero una página así.\n(Ejemplo de consulta) Asunto: ${temas[s1].t}\nÁrea: ${temas[s1].a}\nUrgencia: ${urg[s2]}`;
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/525532627476?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  pinta();
+}
+</script>
+</body>
+</html>
